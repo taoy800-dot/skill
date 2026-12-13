@@ -6,7 +6,7 @@
 
 | Skill | 目录 | 版本 | 说明 |
 | --- | --- | --- | --- |
-| 超级剪辑 | [`skills/chaoji-jianji`](./chaoji-jianji) | 1.1.0 | 产品宣传片的剪辑审美手册：拆对标视频、用代码出画面、每秒质检。版本记录见 [`CHANGELOG.md`](./chaoji-jianji/CHANGELOG.md)，标签 `chaoji-jianji/v<版本号>` |
+| 超级剪辑 | [`skills/chaoji-jianji`](./chaoji-jianji) | 1.2.0 | 产品宣传片的剪辑手册：拆对标视频、阶段闸门、开头钩子、气口精剪、用代码出画面、每秒质检。版本记录见 [`CHANGELOG.md`](./chaoji-jianji/CHANGELOG.md)，标签 `chaoji-jianji/v<版本号>` |
 
 ## 已收录
 
