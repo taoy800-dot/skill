@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+:root{--bk:#0B0A08;--card:rgba(22,19,14,.88);--gold:#E8B64C;--g1:#FFE6A3;--g2:#C8902F;--red:#E5483B;--cr:#F3F0EA;--gr:#8C877D;--yl:#FFD54A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bk)}
+body{font-family:"Noto Sans CJK SC","Source Han Sans SC",sans-serif;color:var(--cr);position:relative}
+.abs{position:absolute}
+#amb{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;filter:brightness(.42) saturate(.8)}
+#vig{position:absolute;inset:0;background:radial-gradient(1200px 1400px at 50% 45%,transparent 40%,rgba(0,0,0,.65))}
+#chn{position:absolute;right:40px;top:1020px;font-size:560px;font-weight:700;line-height:1;color:rgba(232,182,76,.07);letter-spacing:-.04em}
+#foot{position:absolute;object-fit:cover;transform-origin:0 0}
+#scT{position:absolute;left:0;top:0;width:1080px;height:600px;background:linear-gradient(rgba(11,10,8,.94),rgba(11,10,8,.78) 34%,rgba(11,10,8,0))}
+#scB{position:absolute;left:0;top:1180px;width:1080px;height:740px;background:linear-gradient(rgba(11,10,8,0),rgba(11,10,8,.82) 38%,rgba(11,10,8,.96))}
+.kick{font-family:"DejaVu Serif",serif;font-style:italic;font-size:32px;color:var(--gold);white-space:nowrap;letter-spacing:.01em}
+.h1{font-size:80px;font-weight:700;line-height:1.05;white-space:nowrap}
+.gold{background:linear-gradient(180deg,var(--g1),var(--gold) 52%,var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.red{color:var(--red)} .dim{color:rgba(243,240,234,.5)}
+.razor{position:absolute;width:4px;background:var(--gold);box-shadow:0 0 22px var(--gold)}
+.chip{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:23px;font-size:26px;font-weight:700;
+  border:1.5px solid rgba(232,182,76,.35);color:rgba(243,240,234,.85);background:rgba(22,19,14,.78);margin-right:10px;white-space:nowrap}
+.chip.on{border-color:var(--gold);color:var(--gold);background:rgba(232,182,76,.12)}
+.chip.neg{border-color:var(--red);color:var(--red)}
+.chip.past{opacity:.45}
+#tracks{position:absolute;left:72px;top:184px;width:848px;display:flex;gap:10px}
+#tracks .t{flex:1}
+#tracks .t span{display:block;font-size:24px;color:var(--gr);margin-bottom:8px;white-space:nowrap}
+#tracks .t i{display:block;height:4px;border-radius:2px;background:rgba(243,240,234,.14);overflow:hidden}
+#tracks .t i b{display:block;height:100%}
+.card{position:absolute;background:var(--card);border:1.5px solid rgba(232,182,76,.38);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lab{font-size:22px;letter-spacing:.28em;color:rgba(232,182,76,.85);white-space:nowrap}
+.lab:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-right:12px;vertical-align:middle;position:relative;top:-3px}
+.lbl{position:absolute;font-size:34px;font-weight:700;color:var(--cr);white-space:nowrap}
+.lbl small{display:block;font-size:26px;font-weight:400;color:var(--gr);margin-top:6px}
+.pill{position:absolute;padding:10px 24px;border-radius:30px;background:rgba(22,19,14,.86);border:1.5px solid var(--gold);color:var(--g1);font-size:32px;font-weight:700;white-space:nowrap}
+.stamp{position:absolute;border:5px solid var(--red);color:var(--red);font-size:60px;font-weight:700;padding:4px 24px;border-radius:12px;background:rgba(11,10,8,.6);white-space:nowrap}
+.wall img{position:absolute;object-fit:cover;border-radius:10px;border:1px solid rgba(232,182,76,.25)}
+.row{position:absolute;left:72px;width:848px;height:118px;display:flex;align-items:center;border-bottom:1px solid rgba(232,182,76,.16)}
+.row .n{width:84px;font-size:36px;font-weight:700}
+.row .c{width:390px;font-size:32px;line-height:1.3;color:rgba(243,240,234,.86)}
+.row .a{flex:1;font-size:40px;font-weight:700;line-height:1.15}
+.row .a small{display:block;font-size:26px;font-weight:700;color:var(--red);margin-top:4px}
+.row .hl{position:absolute;inset:0;background:linear-gradient(90deg,rgba(232,182,76,.2),rgba(232,182,76,.04));border-left:5px solid var(--gold)}
+#sub{position:absolute;top:1372px;left:496px;transform:translateX(-50%);text-align:center;white-space:nowrap}
+#sub .zh{font-size:48px;font-weight:700;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 3px #000}
+#sub .zh span{display:inline-block}
+#sub .en{font-size:26px;color:rgba(255,255,255,.78);margin-top:4px;text-shadow:0 1px 6px #000}
+#sign{position:absolute;right:170px;top:150px;font-size:24px;color:rgba(243,240,234,.35);letter-spacing:.2em}
+#tracks,#kick,#t1,#t2,#r1,#r2,#chips,#over,#sub{z-index:5}
+#over{position:absolute;inset:0}
+</style></head><body>
+<img id="amb">
+<div id="vig"></div>
+<div id="chn"></div>
+<svg id="dust" class="abs" style="left:0;top:0" width="1080" height="1920"></svg>
+<img id="foot">
+<div id="scT"></div><div id="scB"></div>
+<div id="stage" style="position:absolute;inset:0;z-index:2"></div>
+<div id="tracks"></div>
+<div id="kick" class="abs kick" style="left:72px;top:232px"></div>
+<div id="t1" class="abs h1" style="left:72px;top:274px"></div>
+<div id="t2" class="abs h1" style="left:72px;top:366px"></div>
+<div id="r1" class="razor" style="top:270px;height:92px"></div>
+<div id="r2" class="razor" style="top:362px;height:92px"></div>
+<div id="chips" class="abs" style="left:72px;top:468px;display:flex"></div>
+<div id="over"></div>
+<div id="sub"><div class="zh"></div><div class="en"></div></div>
+<!-- 示例：液位开关 60 秒选型（黑金版）。render(t) 逐帧绘制；fc/ 为还原后的全分辨率帧，fs/ 为虚化小图，refA.png 等为单帧素材。换片子时替换 SC/FOOT/SUBS/CH 四张表即可。 -->
+<script>
+const $=s=>document.querySelector(s);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-clamp(x),3);
+const lerp=(a,b,k)=>a+(b-a)*k;
+const N=o=>o-(o>=51.75?2.75:o>=33.75?1.75:o>=15.95?0.5:0);
+const D=0.45;
+function ent(el,t,t0,dy=24){const k=eo((t-t0)/D);el.style.opacity=t<t0?0:k;el.style.transform=`translateY(${(1-k)*dy}px)`;return k}
+const pad=n=>String(n).padStart(5,'0');
+const idx=s=>clamp(Math.round(s*30)+1,1,1560);
+const FC=s=>`fc/${pad(idx(s))}.jpg`, FS=s=>`fs/${pad(idx(s))}.jpg`;
+function html(el,h){if(el._h!==h){el.innerHTML=h;el._h=h}}
+function src(el,s){if(el.getAttribute('src')!==s)el.src=s}
+
+const PIP={x:776,y:590,w:216,h:384};
+const SC=[{id:'hook',t0:0,t1:3.45},{id:'rule',t0:3.45,t1:6.6},{id:'save',t0:6.6,t1:9.1},
+ {id:'c1',t0:9.1,t1:15.45},{id:'relay',t0:15.45,t1:19.4},{id:'c2',t0:19.4,t1:26.25},
+ {id:'c3',t0:26.25,t1:32.0},{id:'c4',t0:32.0,t1:39.75},{id:'c5',t0:39.75,t1:43.4},
+ {id:'c6',t0:43.4,t1:49.0},{id:'sheet',t0:49.0,t1:52.7},{id:'cta',t0:52.7,t1:99}];
+// t0,t1,源时间(或静帧),速度,纵向偏移,缩到画中画的时刻
+const FOOT=[
+ {t0:0,t1:3.45,still:'refA.png',amb:'refA_s.jpg',oy:220,kb:.05},
+ {t0:9.1,t1:11.8,s:7.2,v:1,oy:-260},{t0:11.8,t1:13.4,s:11.1,v:1,oy:120},{t0:13.4,t1:15.45,s:14.0,v:.97,oy:60},
+ {t0:15.45,t1:19.4,s:16.0,v:.76,oy:0,pip:16.5},
+ {t0:19.4,t1:22.4,s:19.0,v:.82,oy:-40},{t0:22.4,t1:24.3,s:21.55,v:1,oy:180},{t0:24.3,t1:26.25,s:24.05,v:1,oy:100},
+ {t0:26.25,t1:32.0,still:'refJ.png',amb:'refJ_s.jpg',oy:0,kb:.04,pip:28.75},
+ {t0:32.0,t1:35.4,s:34.0,v:1,oy:60,pip:34.9},{t0:35.4,t1:39.75,s:38.0,v:.9,oy:0,pip:35.4},
+ {t0:39.75,t1:41.2,s:44.9,v:1,oy:0},{t0:41.2,t1:43.4,s:42.1,v:1,oy:0},
+ {t0:43.4,t1:45.0,s:49.85,v:1,oy:0},{t0:45.0,t1:49.0,s:47.55,v:.55,oy:0,pip:46.3}];
+// 字幕：{}内为重点词（黄色）
+const SUBS=[[0.2,1.3,'液位开关{选错}','Pick the wrong level switch'],[1.3,3.1,'轻则{误报}，重则{烧泵}！','False alarms at best, a burnt pump at worst'],
+ [3.6,4.45,'记住一句话','Remember one rule'],[4.45,6.45,'先看{介质}，再选{开关}','Medium first, then the switch'],
+ [6.8,8.9,'文末有{选型图}，先{收藏}','Selection chart at the end, save it'],
+ [9.3,10.75,'清水污水用{浮球}','Clean or waste water: float switch'],[10.75,11.95,'大池选{重锤式}','Large pit: weighted float'],
+ [11.95,13.45,'多点控制选{连杆式}','Multi-point control: rod float'],[13.45,15.05,'小水箱选{侧装式}','Small tank: side-mounted float'],
+ [16.15,18.3,'注意：{干簧管}别直接带水泵','Never drive a pump straight from a reed switch'],[18.3,19.7,'必须加{继电器}！','Always add a relay'],
+ [20.1,22.1,'{泥浆}、{粘稠}、带颗粒','Slurry, sticky, with particles'],[22.1,23.4,'浮球容易{卡死}','Floats get stuck'],[23.4,24.15,'换{音叉}','Use a tuning fork'],
+ [24.15,25.35,'纤维多的换{单棒}','Fibrous media: single rod'],[25.35,26.6,'不会{卡料搭桥}','No clogging, no bridging'],
+ [27.05,29.3,'{剧毒}、{强腐蚀}、不想开孔的罐','Toxic, corrosive, no-drill tanks'],[29.3,30.65,'用{外贴超声波}','Clamp-on ultrasonic'],[30.65,32.1,'贴在{罐外}就能测','It measures from outside the tank'],
+ [34.2,36.65,'锅炉高压罐、化工腐蚀常压罐','Boiler and chemical tanks'],[36.65,38.25,'要{看得见}，还要{能控制}','Visible and controllable'],
+ [38.25,39.95,'{磁翻板}加{磁性开关}','Magnetic flap gauge + magnetic switch'],[39.95,41.2,'{断电}也能读数','Readable even without power'],
+ [41.7,42.95,'设备里{空间小}的','Tight space inside the equipment'],[42.95,43.8,'用{光电式}','Go photoelectric'],[43.8,45.0,'就{螺丝}那么大','About the size of a screw'],
+ [45.4,46.85,'{熔融}物料、容易{结晶}','Molten or crystallizing media'],[46.85,47.85,'这种{极端工况}','Extreme conditions'],[47.85,48.9,'用{吹气法}','Use the bubbler method'],
+ [48.9,50.4,'探头上{没有电子件}','No electronics on the probe'],
+ [52.2,53.15,'一张图{总结}','One chart sums it up'],[53.15,53.95,'{收藏}起来','Save it'],[53.95,55.25,'选型{不用求人}','Choose without asking anyone'],
+ [55.6,57.1,'你现场用的是{哪种}？','Which one do you use on site?'],[57.55,58.8,'{评论区}告诉我','Tell me in the comments']].map(([a,b,s,e])=>[N(a),N(b),s,e]);
+const CH={
+ c1:{n:1,k:'Clean & waste water',t1:'清水 · 污水',t2:'→ 浮球',a2:10.25,chips:[['大池 → 重锤式',10.79],['多点 → 连杆式',11.99],['小水箱 → 侧装式',13.49]],seq:true},
+ relay:{n:1,k:'Watch out',t1:'干簧管别直接带泵',t2:'→ 必须加继电器',a2:N(18.33),chips:[['⚠ 浮球最常见的坑',15.67,'neg']]},
+ c2:{n:2,k:'Slurry & sticky media',t1:'泥浆 · 粘稠',t2:'→ 音叉',t2b:'→ 音叉 / 单棒',a2:N(23.43),a2b:N(24.99),chips:[['泥浆',N(20.13)],['粘稠',N(20.73)],['带颗粒',N(21.45)],['纤维多 → 单棒',N(24.21)]]},
+ c3:{n:3,k:'Toxic & corrosive',t1:'剧毒 · 强腐蚀',t2:'→ 外贴超声波',a2:N(29.55),chips:[['剧毒',N(27.09)],['强腐蚀',N(27.63)],['不想开孔',N(28.41)]]},
+ c4:{n:4,k:'Pressure tanks',t1:'高压罐 · 腐蚀罐',t2:'→ 磁翻板+磁性开关',a2:N(38.31),chips:[['锅炉高压罐',N(34.23)],['化工常压罐',N(35.19)],['断电也能读数',N(39.99)]]},
+ c5:{n:5,k:'Tight spaces',t1:'设备空间小',t2:'→ 光电式',a2:N(43.17),chips:[['设备内部',N(41.73)],['空间小',N(42.21)],['≈ 螺丝大小',N(44.07)]]},
+ c6:{n:6,k:'Molten & crystallizing',t1:'熔融 · 易结晶',t2:'→ 吹气式',a2:N(48.13),chips:[['熔融物料',N(45.43)],['易结晶',N(46.57)],['极端工况',N(47.11)]]}};
+const TR=['清水','泥浆','腐蚀','高压','小空间','熔融'];
+$('#tracks').innerHTML=TR.map(s=>`<div class=t><span>${s}</span><i><b></b></i></div>`).join('');
+// 浮尘
+const DUST=Array.from({length:38},(_,i)=>({x:(i*263)%1080,y0:(i*577)%1920,v:14+(i%5)*7,r:1.2+(i%3)*.9,o:.12+(i%4)*.07}));
+// ---------- 场景 DOM ----------
+const W=[1.5,5,9,12.5,15,17.5,20,22.7,25.5,30.5,36,40,43.4,46,48.6,50.9];
+$('#stage').innerHTML=`
+<div id="s_rule"><div class="wall">${W.map((w,i)=>`<img src="${FC(w)}" style="left:${72+(i%4)*236}px;top:${560+Math.floor(i/4)*236}px;width:226px;height:226px">`).join('')}</div>
+ <svg id="seal" class="abs" style="left:0;top:0" width="1080" height="1920"></svg>
+ <svg id="alem" class="abs" style="left:0;top:0" width="1080" height="1920"></svg></div>
+<div id="s_save" class="card" style="left:132px;top:600px;width:816px;height:660px;padding:46px 54px">
+ <div class="lab">DOWNLOAD · 文末获取</div>
+ <div style="font-size:52px;font-weight:700;margin-top:18px" class="gold">液位开关选型图</div>
+ <div id="minirows" style="margin-top:26px"></div>
+ <div id="favbtn" style="position:absolute;left:54px;bottom:46px;height:84px;width:708px;border-radius:42px;font-size:38px;font-weight:700;display:flex;align-items:center;justify-content:center"></div>
+ <div id="ripple" style="position:absolute;border-radius:50%;border:4px solid var(--gold)"></div></div>
+<div id="bp" class="card" style="left:72px;top:572px;width:936px;height:748px;overflow:hidden"><div class="lab" id="bptag" style="position:absolute;left:30px;top:28px"></div><svg id="bps" width="936" height="748" style="position:absolute;left:0;top:0"></svg><div id="bpl"></div></div>
+<div id="s_sheet"></div>`;
+$('#minirows').innerHTML=[0,1,2,3,4,5].map(i=>`<div class=mr style="display:flex;align-items:center;height:54px;border-bottom:1px solid rgba(232,182,76,.14)"><b style="color:var(--gold);font-size:26px;width:60px">0${i+1}</b><i style="height:12px;border-radius:6px;background:rgba(243,240,234,.18);width:${[260,300,330,280,220,250][i]}px"></i><i style="height:12px;border-radius:6px;background:rgba(232,182,76,.7);width:${[90,140,160,210,80,90][i]}px;margin-left:auto"></i></div>`).join('');
+const ROWS=[['清水 · 污水<br>集水坑','浮球','必须加继电器'],['泥浆 · 粘稠<br>带颗粒、纤维','音叉 / 单棒',''],['剧毒 · 强腐蚀<br>不想开孔','外贴超声波',''],
+ ['锅炉高压罐<br>化工腐蚀常压罐','磁翻板<br>+ 磁性开关',''],['小设备 · 小空间','光电式',''],['熔融 · 易结晶','吹气式','']];
+$('#s_sheet').innerHTML=`<div class="card abs" id="shcard" style="left:48px;top:560px;width:984px;height:796px"></div>
+<div class=row id=rh style="top:572px;height:64px;border-bottom:1.5px solid rgba(232,182,76,.45)"><div class=n style="font-size:22px;color:var(--gold);letter-spacing:.2em">NO.</div><div class=c style="font-size:26px;color:var(--gr)">你的工况</div><div class=a style="font-size:26px;color:var(--gr);font-weight:400">选它</div></div>`+
+ ROWS.map((r,i)=>`<div class=row id=row${i} style="top:${636+i*118}px"><div class=hl></div><div class="n gold" style="position:relative">0${i+1}</div><div class=c style="position:relative">${r[0]}</div><div class="a" style="position:relative"><span class=gold>${r[1]}</span>${r[2]?`<small>⚠ ${r[2]}</small>`:''}</div></div>`).join('')+
+ `<div class="abs" id="srcnote" style="left:72px;top:1324px;font-size:22px;color:var(--gr);letter-spacing:.1em">按介质选型 · 具体型号以厂家参数为准</div>`;
+
+// ---------- 通用 ----------
+function razorTitle(el,rz,t,t0,h){
+  html(el,h); if(t<t0){el.style.opacity=0;rz.style.opacity=0;return}
+  const k=eo((t-t0)/D), w=el.scrollWidth+8;
+  el.style.opacity=1; el.style.clipPath=`inset(-20px ${(1-k)*100}% -20px 0)`;
+  rz.style.left=(72+w*k)+'px'; rz.style.opacity=k<1?1:0;
+}
+const goldify=s=>s.replace(/^→ (.*)$/,'<span class=dim>→</span> <span class=gold>$1</span>');
+function setTitles(t,a){
+  html($('#kick'),a.k||''); ent($('#kick'),t,a.kAt??a.t1at??0,12);
+  if(a.t1){razorTitle($('#t1'),$('#r1'),t,a.t1at,a.t1)}else{$('#t1').style.opacity=0;$('#r1').style.opacity=0}
+  if(a.t2){razorTitle($('#t2'),$('#r2'),t,a.t2at,goldify(a.t2))}else{$('#t2').style.opacity=0;$('#r2').style.opacity=0}
+  const cs=a.chips||[]; html($('#chips'),cs.map(c=>`<span class="chip ${c[2]||''}">${c[0]}</span>`).join(''));
+  [...$('#chips').children].forEach((el,i)=>{ent(el,t,cs[i][1],16);
+    if(cs[i][2])return;
+    const on=a.seq?(t>=cs[i][1]&&(i==cs.length-1||t<cs[i+1][1])):(t>=cs[i][1]&&t<cs[i][1]+1.2);
+    el.classList.toggle('on',on); el.classList.toggle('past',!!a.seq&&i<cs.length-1&&t>=cs[i+1][1]);});
+}
+function setTracks(t,n,all){
+  $('#tracks').style.opacity=n||all?1:0;
+  [...$('#tracks').children].forEach((el,i)=>{const b=el.querySelector('b'),s=el.querySelector('span');
+    const done=all||i<n-1, cur=!all&&i==n-1;
+    b.style.width=done||cur?'100%':'0%'; b.style.background=cur?'linear-gradient(90deg,var(--g2),var(--g1))':'rgba(232,182,76,.45)';
+    s.style.color=cur?'var(--gold)':done?'rgba(243,240,234,.7)':'var(--gr)'; s.style.fontWeight=cur?700:400;});
+}
+// 画面层：满屏完整画面 ⇄ 画中画（9:16 完整缩小）
+function setFoot(t,ambDefault){
+  const f=FOOT.find(f=>t>=f.t0&&t<f.t1), im=$('#foot'), amb=$('#amb');
+  let pipK=0;
+  if(f){
+    const st=f.s+(t-f.t0)*(f.v||1);
+    src(im,f.still||FC(st)); src(amb,f.amb||FS(st));
+    pipK=f.pip!=null?eo((t-f.pip)/0.55):0;
+    const z=1+(f.kb||0)*clamp((t-f.t0)/(f.t1-f.t0));
+    const full={x:-(z-1)*540,y:f.oy-(z-1)*960,w:1080*z,h:1920*z};
+    const R={x:lerp(full.x,PIP.x,pipK),y:lerp(full.y,PIP.y,pipK),w:lerp(full.w,PIP.w,pipK),h:lerp(full.h,PIP.h,pipK)};
+    Object.assign(im.style,{display:'block',zIndex:pipK>0.02?3:0,left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px',
+      borderRadius:(pipK*18)+'px',border:pipK>0.5?'1.5px solid rgba(232,182,76,.5)':'none',
+      boxShadow:pipK>0.5?'0 20px 50px rgba(0,0,0,.7)':'none',
+      webkitMaskImage:pipK<0.5?'linear-gradient(transparent 0,#000 240px,#000 calc(100% - 240px),transparent 100%)':'none'});
+    amb.style.opacity=pipK;
+  } else { im.style.display='none'; if(ambDefault){src(amb,ambDefault);amb.style.opacity=1} else amb.style.opacity=0; }
+  const full=f&&pipK<1; $('#scT').style.opacity=1; $('#scB').style.opacity=1;
+  return pipK;
+}
+// ---------- blueprint ----------
+const S=(tag,a,inner='')=>`<${tag} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')}>${inner}</${tag}>`;
+function lbl(x,y,k,big,small){return `<div class=lbl style="left:${x}px;top:${y}px;opacity:${eo(k)};transform:translateY(${(1-eo(k))*16}px)">${big}${small?`<small>${small}</small>`:''}</div>`}
+function bpShow(t,t0,tag){const bp=$('#bp');bp.style.display='block';const k=eo((t-t0)/D);bp.style.opacity=k;bp.style.transform=`translateY(${(1-k)*30}px)`;$('#bptag').textContent=tag;}
+const CRm='#F3F0EA', GD='#E8B64C', RD='#E5483B';
+function bpRelay(t){
+  const t0=16.5, ts=17.1, tr=N(18.33); bpShow(t,t0,'BLUEPRINT · 接线');
+  const swap=eo((t-tr)/D), y=500, dash=-(t*120)%40; let g='';
+  g+=`<g transform="translate(70,${y-50})">${S('rect',{x:0,y:0,width:220,height:100,rx:50,stroke:CRm,'stroke-opacity':.75,'stroke-width':3,fill:'none'})}
+     ${S('line',{x1:30,y1:50,x2:104,y2:44,stroke:CRm,'stroke-width':5})}${S('line',{x1:116,y1:56,x2:190,y2:50,stroke:CRm,'stroke-width':5})}</g>`;
+  g+=`<g transform="translate(790,${y})">${S('circle',{r:62,stroke:CRm,'stroke-opacity':.75,'stroke-width':3,fill:'none'})}<text x="0" y="16" text-anchor="middle" font-size="48" font-weight="700" fill="${CRm}">M</text></g>`;
+  const rx=430, ry=y-60+(1-swap)*-140;
+  g+=`<g opacity="${swap}" transform="translate(${rx},${ry})">${S('rect',{x:0,y:0,width:150,height:120,rx:14,stroke:GD,'stroke-width':4,fill:'#16130E'})}
+     ${S('path',{d:'M30 60 q12 -30 24 0 q12 30 24 0 q12 -30 24 0',stroke:GD,'stroke-width':4,fill:'none'})}</g>`;
+  const wire=(x1,x2,col,w)=>S('line',{x1,y1:y,x2,y2:y,stroke:col,'stroke-width':w,'stroke-dasharray':'18 22','stroke-dashoffset':dash});
+  if(swap<1){g+=`<g opacity="${1-swap}">${wire(290,728,CRm,8)}</g>`}
+  g+=`<g opacity="${swap}">${wire(290,430,CRm,3)}${wire(580,728,GD,9)}</g>`;
+  const sp=t>=ts&&t<tr+0.3?eo((t-ts)/0.3)*(1-eo((t-tr)/0.3)):0;
+  if(sp>0){let r='';for(let i=0;i<8;i++){const a=i*Math.PI/4+t*3,l=40+10*Math.sin(t*40+i);r+=S('line',{x1:180+Math.cos(a)*14,y1:y+Math.sin(a)*14,x2:180+Math.cos(a)*l,y2:y+Math.sin(a)*l,stroke:RD,'stroke-width':5})}
+    g+=`<g opacity="${sp}">${r}</g>`}
+  $('#bps').innerHTML=g;
+  let L=lbl(70,y+80,1,'干簧管','触点只能过小电流')+lbl(720,y+92,1,'水泵','启动电流大');
+  L+=`<div class=lbl style="left:200px;top:${y-170}px;opacity:${sp};color:${RD}">✕ 直接带泵 → 触点烧粘</div>`;
+  L+=lbl(420,y+80,(t-tr)/D,'<span class=gold>继电器</span>','大电流走它');
+  L+=`<div class=lbl style="left:200px;top:${y-170}px;opacity:${eo((t-tr-0.2)/D)}"><span class=gold>✓</span> 干簧管只带线圈</div>`;
+  html($('#bpl'),L);
+}
+function bpUltra(t){
+  const t0=28.75; bpShow(t,t0,'BLUEPRINT · 外贴超声波');
+  const lv=lerp(640,250,eo((t-(t0+0.4))/2.6)), sy=420, hit=lv<sy;
+  let g=S('rect',{x:110,y:150,width:420,height:560,rx:40,stroke:CRm,'stroke-opacity':.8,'stroke-width':16,fill:'none'});
+  g+=`<clipPath id=cp><rect x="118" y="158" width="404" height="544" rx="32"/></clipPath><g clip-path="url(#cp)">${S('rect',{x:110,y:lv,width:420,height:700,fill:GD,'fill-opacity':.12})}
+    ${S('path',{d:`M110 ${lv} `+Array.from({length:22},(_,i)=>`L${110+i*20} ${lv+4*Math.sin(t*5+i)}`).join(' '),stroke:GD,'stroke-width':3,fill:'none'})}</g>`;
+  g+=S('rect',{x:540,y:sy-50,width:70,height:100,rx:10,fill:GD})+S('line',{x1:610,y1:sy,x2:660,y2:sy,stroke:CRm,'stroke-width':4});
+  for(let i=0;i<4;i++){const p=((t*1.2+i/4)%1),r=30+p*(hit?320:60);
+    g+=S('path',{d:`M${536-r*0.15} ${sy-r*0.6} A ${r} ${r} 0 0 0 ${536-r*0.15} ${sy+r*0.6}`,stroke:GD,'stroke-width':4,fill:'none',opacity:(1-p)*.9})}
+  $('#bps').innerHTML=g;
+  let L=lbl(640,440,1,'传感器','夹在罐外壁');
+  L+=lbl(640,560,(t-N(30.69))/D,'<span class=gold>罐壁不开孔</span>','不碰介质，剧毒不怕');
+  L+=`<div class=lbl style="left:200px;top:300px;opacity:${hit?1:0}"><span class=gold>✓</span> 有液</div>`;
+  html($('#bpl'),L);
+}
+function bpFlap(t){
+  const t0=34.9; bpShow(t,t0,'BLUEPRINT · 磁翻板');
+  const top=150,bot=710,n=20,ch=(bot-top)/n, off=t>=N(39.99), lv=lerp(bot-30,top+150,eo((t-(t0+0.3))/2.4)), sw=430;
+  let g='';
+  for(let i=0;i<n;i++){const y=bot-(i+1)*ch, on=y+ch/2>lv;
+    g+=S('rect',{x:120,y:y+3,width:90,height:ch-6,rx:4,fill:on?GD:CRm,'fill-opacity':on?1:.1})}
+  g+=S('rect',{x:240,y:top-20,width:70,height:bot-top+40,rx:12,stroke:CRm,'stroke-opacity':.75,'stroke-width':3,fill:'none'});
+  g+=S('rect',{x:244,y:lv,width:62,height:bot+16-lv,fill:GD,'fill-opacity':.12});
+  g+=S('rect',{x:252,y:lv-34,width:46,height:60,rx:10,fill:CRm})+`<text x="275" y="${lv+6}" text-anchor="middle" font-size="22" font-weight="700" fill="#0B0A08">N</text>`;
+  const lit=lv<sw&&!off;
+  g+=S('rect',{x:322,y:sw-40,width:90,height:80,rx:10,stroke:CRm,'stroke-width':3,fill:'#16130E'})+S('circle',{cx:367,cy:sw,r:16,fill:lit?GD:CRm,'fill-opacity':lit?1:.2});
+  if(lit)g+=S('circle',{cx:367,cy:sw,r:30,fill:GD,'fill-opacity':.25});
+  if(off)g+=`<g transform="translate(367,${sw-90})">${S('circle',{r:24,stroke:RD,'stroke-width':4,fill:'none'})}${S('line',{x1:0,y1:-30,x2:0,y2:-6,stroke:RD,'stroke-width':4})}</g>`;
+  $('#bps').innerHTML=g;
+  let L=lbl(470,420,(t-t0-0.2)/D,'看得见','翻板颜色 = 液位');
+  L+=lbl(470,520,(t-N(37.41))/D,'<span class=gold>能控制</span>','磁性开关输出信号');
+  L+=lbl(470,620,(t-N(39.99))/D,'断电也能读数','翻板停在原位');
+  html($('#bpl'),L);
+}
+function bpBubble(t){
+  const t0=46.3; bpShow(t,t0,'BLUEPRINT · 吹气法');
+  const lv=lerp(640,330,eo((t-(t0+0.3))/2.2));
+  let g=S('rect',{x:90,y:230,width:400,height:480,rx:30,stroke:CRm,'stroke-opacity':.8,'stroke-width':12,fill:'none'});
+  g+=`<clipPath id=cq><rect x="96" y="236" width="388" height="468" rx="24"/></clipPath><g clip-path="url(#cq)">${S('rect',{x:90,y:lv,width:400,height:600,fill:GD,'fill-opacity':.12})}</g>`;
+  g+=S('path',{d:'M290 150 L290 660',stroke:CRm,'stroke-width':12,fill:'none'})+S('path',{d:'M290 150 L290 120 L176 120',stroke:CRm,'stroke-width':6,fill:'none'});
+  const ang=lerp(-120,60,eo((t-(t0+0.3))/2.2))*Math.PI/180;
+  g+=S('circle',{cx:120,cy:120,r:56,stroke:CRm,'stroke-width':4,fill:'#16130E'})+S('line',{x1:120,y1:120,x2:120+Math.cos(ang-Math.PI/2)*42,y2:120+Math.sin(ang-Math.PI/2)*42,stroke:GD,'stroke-width':6,'stroke-linecap':'round'});
+  for(let i=0;i<9;i++){const p=(t*0.9+i/9)%1, yy=660-p*(660-lv), x=290+14*Math.sin(t*6+i*2);
+    if(yy>lv+6)g+=S('circle',{cx:x,cy:yy,r:7+i%3*3,stroke:GD,'stroke-width':3,fill:'none',opacity:.9})}
+  g+=S('line',{x1:290,y1:130,x2:290,y2:640,stroke:GD,'stroke-width':3,'stroke-dasharray':'10 20','stroke-dashoffset':-(t*90)%30});
+  $('#bps').innerHTML=g;
+  let L=lbl(540,410,(t-t0-0.2)/D,'通气','管口冒泡')+lbl(540,500,(t-t0-0.6)/D,'背压 = 液位高度','压力表直接读');
+  L+=`<div class=lbl style="left:540px;top:590px;opacity:${eo((t-N(48.91))/D)}"><span class=gold style="font-size:110px;line-height:1">0</span><small>探头上的电子件</small></div>`;
+  html($('#bpl'),L);
+}
+function drawSeal(t){ // 金色印章：18 种
+  const k=eo((t-3.5)/0.5), out=1-eo((t-4.2)/0.3); if(t>=4.5||t<3.45){$('#seal').innerHTML='';return}
+  const cx=540,cy=930,R=230, n=Math.round(18*eo((t-3.55)/0.55));
+  let g=`<defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6A3"/><stop offset=".55" stop-color="#E8B64C"/><stop offset="1" stop-color="#C8902F"/></linearGradient>
+   <path id="ring" d="M ${cx-R+34} ${cy} a ${R-34} ${R-34} 0 1 1 ${2*(R-34)} 0 a ${R-34} ${R-34} 0 1 1 ${-2*(R-34)} 0"/></defs>
+   <g opacity="${k*out}" transform="translate(${cx},${cy}) scale(${0.9+0.1*k}) translate(${-cx},${-cy})">
+   <circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(11,10,8,.72)" stroke="url(#gg)" stroke-width="3"/>`;
+  for(let i=0;i<24;i++){const a=i/24*Math.PI*2+t*.3,r1=R+14,r2=R+(i%2?30:46);g+=`<line x1="${cx+Math.cos(a)*r1}" y1="${cy+Math.sin(a)*r1}" x2="${cx+Math.cos(a)*r2}" y2="${cy+Math.sin(a)*r2}" stroke="#E8B64C" stroke-width="3" opacity=".7"/>`}
+  g+=`<text font-size="22" letter-spacing="7" fill="#E8B64C" transform="rotate(${t*20} ${cx} ${cy})"><textPath href="#ring">LEVEL SWITCHES · 液位开关 · LEVEL SWITCHES · 液位开关 ·</textPath></text>
+   <text x="${cx}" y="${cy+40}" text-anchor="middle" font-size="200" font-weight="700" fill="url(#gg)">${n}</text>
+   <text x="${cx}" y="${cy+112}" text-anchor="middle" font-size="40" font-weight="700" fill="#F3F0EA">种液位开关</text></g>`;
+  $('#seal').innerHTML=g;
+}
+function drawAlembic(t){
+  const k=eo((t-4.45)/D); if(t<4.45){$('#alem').innerHTML='';return}
+  const cx=470, cy=1010; let g=`<g opacity="${k}">`;
+  g+=S('path',{d:`M${cx-40} 760 L${cx-40} 880 A 170 170 0 1 0 ${cx+40} 880 L${cx+40} 760`,stroke:GD,'stroke-width':4,fill:'rgba(22,19,14,.92)'});
+  const lv=eo((t-4.6)/1.0); g+=`<clipPath id=fl><circle cx="${cx}" cy="${cy+40}" r="162"/></clipPath>`+S('rect',{x:cx-170,y:cy+200-lv*190,width:340,height:400,fill:GD,'fill-opacity':.16,'clip-path':'url(#fl)'});
+  g+=`<text x="${cx}" y="${cy+70}" text-anchor="middle" font-size="52" font-weight="700" fill="${CRm}">介质</text>`;
+  g+=S('path',{d:`M${cx+40} 790 C ${cx+200} 760, ${cx+330} 800, ${cx+400} 1040`,stroke:GD,'stroke-width':4,fill:'none'})+'</g>';
+  ['清水','泥浆','腐蚀','高压','小空间','熔融'].forEach((m,i)=>{const s=4.5+i*0.13, p=eo((t-s)/0.55), x=lerp(150+i*130,cx,p), y=lerp(640,800,p);
+    if(t>=s-0.3&&p<1) g+=`<g opacity="${eo((t-s+0.3)/0.3)*(1-p*0.6)}"><rect x="${x-58}" y="${y-26}" width="116" height="52" rx="26" fill="#16130E" stroke="${GD}" stroke-opacity=".6" stroke-width="2"/><text x="${x}" y="${y+10}" text-anchor="middle" font-size="26" font-weight="700" fill="${CRm}">${m}</text></g>`;});
+  const d=clamp((t-5.49)/0.4); if(t>=5.49) g+=S('circle',{cx:cx+400,cy:1040+d*80,r:12,fill:GD,opacity:1-d*.5});
+  const r=eo((t-5.8)/D); g+=`<g opacity="${r}" transform="translate(0,${(1-r)*20})"><rect x="${cx+300}" y="1140" width="200" height="80" rx="40" fill="${GD}"/><text x="${cx+400}" y="1193" text-anchor="middle" font-size="40" font-weight="700" fill="#0B0A08">开关</text></g>`;
+  $('#alem').innerHTML=g;
+}
+function setSub(t){
+  const sb=SUBS.find(s=>t>=s[0]&&t<s[1]), zh=$('#sub .zh'), en=$('#sub .en');
+  if(!sb){zh.innerHTML='';en.innerHTML='';return}
+  const chars=[]; let kw=false; for(const c of sb[2]){if(c==='{'){kw=true;continue} if(c==='}'){kw=false;continue} chars.push([c,kw])}
+  const n=chars.length, span=(sb[1]-sb[0])*0.85;
+  zh.innerHTML=chars.map(([c,k],i)=>{const ti=sb[0]+span*i/n, p=eo((t-ti)/0.15);
+    const col=t<ti?'rgba(255,255,255,.38)':(k?'var(--yl)':'#fff');
+    return `<span style="color:${col};transform:translateY(${(1-p)*6}px)">${c}</span>`}).join('');
+  html(en,sb[3]); en.style.opacity=eo((t-sb[0])/0.3);
+}
+function setDust(t){$('#dust').innerHTML=DUST.map(d=>`<circle cx="${(d.x+Math.sin(t*.4+d.y0)*20).toFixed(1)}" cy="${((d.y0-t*d.v)%1920+1920)%1920}" r="${d.r}" fill="#FFE6A3" opacity="${d.o}"/>`).join('')}
+
+// ---------- 主渲染 ----------
+window.render=async function(t){
+  const sc=SC.find(s=>t>=s.t0&&t<s.t1).id;
+  ['s_rule','s_save','bp','s_sheet'].forEach(i=>$('#'+i).style.display='none'); html($('#over'),''); $('#tracks').style.opacity=0; html($('#chn'),'');
+  let ti={}, ambDef=null;
+  if(sc==='rule')ambDef='refA_s.jpg'; if(sc==='save')ambDef=FS(5.0); if(sc==='sheet'||sc==='cta')ambDef='refA_s.jpg';
+  setFoot(t,ambDef); setDust(t);
+  if(sc==='hook'){
+    const k=eo(t/0.35), gl=t>N(2.76)&&t<N(2.76)+0.32;
+    let h=`<div class="abs kick" style="left:72px;top:206px;opacity:${eo(t/0.3)}">Pick wrong, burn the pump</div>`;
+    h+=`<div class="abs" style="left:72px;top:248px;font-size:120px;font-weight:700;line-height:1;white-space:nowrap;clip-path:inset(-30px ${(1-k)*100}% -30px 0)"><span class=gold>选错 =</span> <span class=red>烧泵</span></div>`;
+    if(k<1)h+=`<div class=razor style="left:${72+680*k}px;top:240px;height:136px"></div>`;
+    if(gl){for(let i=0;i<3;i++){const dx=Math.round(Math.sin(t*90+i*7)*14),y0=i*40;
+      h+=`<div class="abs" style="left:${72+dx}px;top:248px;font-size:120px;font-weight:700;line-height:1;white-space:nowrap;clip-path:inset(${y0}px 0 ${120-y0-40}px 0);color:${i%2?'#E5483B':'#FFE6A3'};opacity:.85">选错 = 烧泵</div>`}}
+    html($('#over'),h);
+  }
+  if(sc==='rule'){
+    $('#s_rule').style.display='block';
+    const dimK=eo((t-4.15)/0.3);
+    [...document.querySelectorAll('.wall img')].forEach((im,i)=>{const k=eo((t-3.45-i*0.035)/D);im.style.opacity=k*(0.55-0.4*dimK);im.style.transform=`scale(${0.92+0.08*k})`});
+    drawSeal(t); drawAlembic(t);
+    ti={k:'One rule to remember',kAt:3.6,t1:t<4.47?'记住一句话':'<span class=dim>①</span> 先看<span class=gold>介质</span>',t1at:t<4.47?3.63:4.47,t2:'<span class=dim>②</span> 再选<span class=gold>开关</span>',t2at:5.49};
+  }
+  if(sc==='save'){
+    const el=$('#s_save'); el.style.display='block'; const k=eo((t-6.6)/0.5); el.style.opacity=k; el.style.transform=`translateY(${(1-k)*60}px)`;
+    [...document.querySelectorAll('.mr')].forEach((r,i)=>{r.style.opacity=eo((t-6.9-i*0.08)/D)});
+    const tap=N(8.08), done=t>=tap+0.15, b=$('#favbtn');
+    b.style.background=done?'linear-gradient(180deg,#FFE6A3,#E8B64C 55%,#C8902F)':'rgba(243,240,234,.08)'; b.style.color=done?'#0B0A08':'#F3F0EA';
+    b.style.border=done?'none':'1.5px solid rgba(232,182,76,.5)'; html(b,done?'★ 已收藏':'☆ 收藏备用');
+    const rp=$('#ripple'), rk=clamp((t-tap)/0.5), R=40+rk*260;
+    Object.assign(rp.style,{left:(408-R)+'px',top:(612-R)+'px',width:2*R+'px',height:2*R+'px',opacity:t>=tap?1-rk:0});
+    ti={k:'Save it for later',t1:'选型图在文末',t1at:6.7,t2:'→ 先收藏',t2at:N(8.08)};
+  }
+  if(CH[sc]){
+    const c=CH[sc]; setTracks(t,c.n); html($('#chn'),'0'+c.n+'.');
+    ti={k:c.k,t1:c.t1,t1at:SC.find(s=>s.id==sc).t0+0.05,t2:(c.t2b&&t>=c.a2b)?c.t2b:c.t2,t2at:c.a2,chips:c.chips,seq:c.seq};
+    if(sc==='relay'&&t>=16.5)bpRelay(t);
+    if(sc==='c3'&&t>=28.75)bpUltra(t);
+    if(sc==='c4'&&t>=34.9)bpFlap(t);
+    if(sc==='c6'&&t>=46.3)bpBubble(t);
+    let h='';
+    if(sc==='c2'){
+      const k=eo((t-N(22.17))/0.3); if(t>=N(22.17)&&t<22.4) h+=`<div class=stamp style="left:110px;top:620px;transform:rotate(-8deg) scale(${1.25-0.25*k});opacity:${k}">✕ 浮球卡死</div>`;
+      if(t>=22.4&&t<24.3){const q=eo((t-N(23.43))/D);h+=`<div class=pill style="left:110px;top:1190px;opacity:${q};transform:translateY(${(1-q)*16}px)">音叉 · 振动检测，不怕粘</div>`}
+      if(t>=24.3){const q=eo((t-N(24.99))/D);h+=`<div class=pill style="left:110px;top:1190px;opacity:${q};transform:translateY(${(1-q)*16}px)">单棒 · 不会卡料搭桥</div>`}
+    }
+    if(sc==='c5'&&t>=41.2){
+      const q=eo((t-N(44.07))/D), cx=500, cy=900;
+      h+=`<svg class=abs style="left:0;top:0;opacity:${q}" width="1080" height="1920"><circle cx="${cx}" cy="${cy}" r="${150-40*q}" stroke="${GD}" stroke-width="5" fill="none"/>
+        <line x1="${cx-100}" y1="${cy+150}" x2="${cx+100}" y2="${cy+150}" stroke="${CRm}" stroke-width="4"/><line x1="${cx-100}" y1="${cy+136}" x2="${cx-100}" y2="${cy+164}" stroke="${CRm}" stroke-width="4"/><line x1="${cx+100}" y1="${cy+136}" x2="${cx+100}" y2="${cy+164}" stroke="${CRm}" stroke-width="4"/></svg>
+        <div class=pill style="left:${cx-140}px;top:${cy+180}px;opacity:${q}">≈ 一颗螺丝大</div>`;
+    }
+    html($('#over'),h);
+  }
+  if(sc==='sheet'||sc==='cta'){
+    setTracks(t,0,true); $('#s_sheet').style.display='block';
+    ent($('#shcard'),t,49.0,30); ent($('#rh'),t,49.05,16); ent($('#srcnote'),t,49.9,10);
+    ROWS.forEach((r,i)=>{const el=$('#row'+i);ent(el,t,49.2+i*0.14,24);
+      const m=t>=N(55.61)&&t<N(57.05)?Math.floor((t-N(55.61))/0.24)%6:-1; el.querySelector('.hl').style.opacity=m===i?1:0;});
+    const q=t>=N(55.61);
+    ti={k:q?'Your turn':'One chart, all six',t1:q?'你现场用哪种？':'一张图选对',t1at:q?N(55.61):49.05,t2:q?'→ 评论区告诉我':'→ 截图保存',t2at:q?N(57.58):N(53.19),
+        chips:q?[]:[['选型不用求人',N(53.97)]]};
+    if(t>=N(57.58)){
+      const full='我现场用的是 ②', n=Math.floor(clamp((t-N(57.58)-0.3)/0.9)*full.length), k=eo((t-N(57.58))/D);
+      html($('#over'),`<div class=abs style="left:72px;top:462px;width:848px;height:62px;border-radius:31px;border:1.5px solid rgba(232,182,76,.45);background:rgba(22,19,14,.9);opacity:${k};display:flex;align-items:center;padding:0 10px 0 28px;font-size:30px">
+       <span class=dim style="margin-right:14px">💬</span>${full.slice(0,n)}<span style="width:3px;height:34px;background:var(--gold);margin-left:4px;opacity:${Math.floor(t*2.5)%2}"></span>
+       <span style="margin-left:auto;width:44px;height:44px;border-radius:22px;background:linear-gradient(180deg,#FFE6A3,#C8902F);color:#0B0A08;display:flex;align-items:center;justify-content:center;font-weight:700">↑</span></div>`);
+    }
+  }
+  setTitles(t,ti); setSub(t);
+  await Promise.all([...document.images].filter(i=>i.style.display!=='none'&&i.getAttribute('src')).map(i=>i.complete&&i.naturalWidth?0:i.decode().catch(()=>0)));
+};
+</script></body></html>

@@ -2,6 +2,12 @@
 
 本仓库集中保存已安装的 Codex Skill 包，原始目录结构和配套文件尽量保持不变。
 
+## 自制 Skills
+
+| Skill | 目录 | 版本 | 说明 |
+| --- | --- | --- | --- |
+| 超级剪辑 | [`skills/chaoji-jianji`](./chaoji-jianji) | 1.1.0 | 产品宣传片的剪辑审美手册：拆对标视频、用代码出画面、每秒质检。版本记录见 [`CHANGELOG.md`](./chaoji-jianji/CHANGELOG.md)，标签 `chaoji-jianji/v<版本号>` |
+
 ## 已收录
 
 ### 本机安装包
