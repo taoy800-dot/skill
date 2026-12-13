@@ -3,6 +3,16 @@
 版本号规则：`主版本.次版本.修订`。改了规矩或流程（会影响出片结果）升次版本；只修错字、修脚本 bug 升修订；整套流程推倒重来升主版本。
 每个版本在仓库里打一个标签：`chaoji-jianji/v<版本号>`。
 
+## 1.3.0 · 2026-12-12
+
+接入八个热门的设计、动效 skill：开源许可允许的原包原样收进本仓库 `skills/`，同时把审美方法用自己的话提炼进超级剪辑。
+
+- 新增 `references/审美蒸馏-设计与动效.md`：审美总纲、五段节奏、运镜预算、缓动和时长、质感、去模板装饰清单、手机可读性、声音、文案、流程方法，以及「什么时候调用哪个原包」对照表。
+- SKILL.md：新增第 2C 节「审美增强」；质检清单加三项（运镜预算、480px 可读性、模板装饰）。
+- 本仓库新收原包（各目录内 `UPSTREAM.md` 写明来源、提交号、许可证和删减范围）：ui-ux-pro-max（MIT）、taste-skill（MIT）、impeccable（Apache-2.0）、frontend-design / canvas-design / theme-factory（Anthropic，Apache-2.0）、huashu-design（MIT）、video-shotcraft（Apache-2.0）、emilkowalski（MIT）。音频、视频、演示素材和 huashu 的 stickers（另有许可）未收。
+- Remotion 官方 skills 上游未声明许可证，只提炼方法，不收原包。
+- 与规格书的已知冲突：字幕 48px 低于手机可读线 56px，建议规格书升级（见参考文件第 7 节）。
+
 ## 1.2.0 · 2026-12-12
 
 蒸馏喂鱼开源项目 [weiyu-vibevideo-skills](https://github.com/sakuraoxo-clio/weiyu-vibevideo-skills) 的工作方法（只提炼方法、用自己的话重写，未复制其代码、模板、字体、音效、提示词原文和案例内容）。

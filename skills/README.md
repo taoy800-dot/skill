@@ -6,9 +6,25 @@
 
 | Skill | 目录 | 版本 | 说明 |
 | --- | --- | --- | --- |
-| 超级剪辑 | [`skills/chaoji-jianji`](./chaoji-jianji) | 1.2.0 | 产品宣传片的剪辑手册：拆对标视频、阶段闸门、开头钩子、气口精剪、用代码出画面、每秒质检。版本记录见 [`CHANGELOG.md`](./chaoji-jianji/CHANGELOG.md)，标签 `chaoji-jianji/v<版本号>` |
+| 超级剪辑 | [`skills/chaoji-jianji`](./chaoji-jianji) | 1.3.0 | 产品宣传片的剪辑手册：拆对标视频、阶段闸门、开头钩子、气口精剪、审美增强（运镜预算、缓动、去 AI 味、手机可读）、用代码出画面、每秒质检。版本记录见 [`CHANGELOG.md`](./chaoji-jianji/CHANGELOG.md)，标签 `chaoji-jianji/v<版本号>` |
 
 ## 已收录
+
+### 审美类（设计与动效）
+
+超级剪辑 1.3.0 起引用这些包。各目录内 `UPSTREAM.md` 写明来源、提交号、许可证和删减范围。
+
+| Skill | 目录 | 用途 | 许可证 | 来源 |
+| --- | --- | --- | --- | --- |
+| UI/UX Pro Max | [`skills/ui-ux-pro-max`](./ui-ux-pro-max) | 风格、配色、字体、动效数据库，一条命令生成设计系统 | MIT | nextlevelbuilder/ui-ux-pro-max-skill |
+| Taste Skill | [`skills/taste-skill`](./taste-skill) | 反 AI 味的整体设计判断 | MIT | Leonxlnx/taste-skill |
+| Impeccable | [`skills/impeccable`](./impeccable) | 设计评审、打磨、加强 / 收敛等命令 | Apache-2.0 | pbakaus/impeccable |
+| Frontend Design | [`skills/frontend-design`](./frontend-design) | Anthropic 官方：有主张的前端视觉 | Apache-2.0 | anthropics/skills |
+| Canvas Design | [`skills/canvas-design`](./canvas-design) | Anthropic 官方：海报、静态主视觉 | Apache-2.0 | anthropics/skills |
+| Theme Factory | [`skills/theme-factory`](./theme-factory) | Anthropic 官方：10 套配色字体主题 | Apache-2.0 | anthropics/skills |
+| 花叔 Design | [`skills/huashu-design`](./huashu-design) | HTML 设计与动画、三方向门、运镜体系、导出 MP4 | MIT | alchaincyf/huashu-design |
+| Video Shotcraft | [`skills/video-shotcraft`](./video-shotcraft) | 电影感产品视频的镜头配方和审美判例 | Apache-2.0 | Vincentwei1021/video-shotcraft |
+| Emil Kowalski | [`skills/emilkowalski`](./emilkowalski) | 动效手感：缓动、时长、动效评审 | MIT | emilkowalski/skills |
 
 ### 本机安装包
 
