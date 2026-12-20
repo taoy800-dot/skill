@@ -6,8 +6,8 @@
 
 | Skill | 目录 | 版本 | 说明 |
 | --- | --- | --- | --- |
-| 超级剪辑 | [`skills/chaoji-jianji`](./chaoji-jianji) | 1.4.0 | 产品宣传片的剪辑手册：拆对标视频、阶段闸门、开头钩子、气口精剪、审美增强（运镜预算、缓动、去 AI 味、手机可读）、用代码出画面、每秒质检。版本记录见 [`CHANGELOG.md`](./chaoji-jianji/CHANGELOG.md)，标签 `chaoji-jianji/v<版本号>` |
-| 发前预测 | [`skills/faqian-yuce`](./faqian-yuce) | 1.0.0 | 发布前用 100 个虚拟观众只看开头，预测 2 秒跳出率和 5 秒留存，指出开头哪一格在丢人；用自己后台数据校准，发前封存、发后核对。版本记录见 [`CHANGELOG.md`](./faqian-yuce/CHANGELOG.md)，标签 `faqian-yuce/v<版本号>` |
+| 超级剪辑 | [`skills/chaoji-jianji`](./chaoji-jianji) | 1.4.0 | 产品宣传片的剪辑手册：拆对标视频、阶段闸门、开头钩子、气口精剪、审美增强（运镜预算、缓动、去 AI 味、手机可读）、用代码出画面、每秒质检。版本记录见 [`CHANGELOG.md`](./chaoji-jianji/CHANGELOG.md)，每个版本的提交号写在版本记录里 |
+| 发前预测 | [`skills/faqian-yuce`](./faqian-yuce) | 1.0.0 | 发布前用 100 个虚拟观众只看开头，预测 2 秒跳出率和 5 秒留存，指出开头哪一格在丢人；用自己后台数据校准，发前封存、发后核对。版本记录见 [`CHANGELOG.md`](./faqian-yuce/CHANGELOG.md)，每个版本的提交号写在版本记录里 |
 
 ## 已收录
 
