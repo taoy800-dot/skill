@@ -6,7 +6,8 @@
 
 | Skill | 目录 | 版本 | 说明 |
 | --- | --- | --- | --- |
-| 超级剪辑 | [`skills/chaoji-jianji`](./chaoji-jianji) | 1.3.0 | 产品宣传片的剪辑手册：拆对标视频、阶段闸门、开头钩子、气口精剪、审美增强（运镜预算、缓动、去 AI 味、手机可读）、用代码出画面、每秒质检。版本记录见 [`CHANGELOG.md`](./chaoji-jianji/CHANGELOG.md)，标签 `chaoji-jianji/v<版本号>` |
+| 超级剪辑 | [`skills/chaoji-jianji`](./chaoji-jianji) | 1.4.0 | 产品宣传片的剪辑手册：拆对标视频、阶段闸门、开头钩子、气口精剪、审美增强（运镜预算、缓动、去 AI 味、手机可读）、用代码出画面、每秒质检。版本记录见 [`CHANGELOG.md`](./chaoji-jianji/CHANGELOG.md)，标签 `chaoji-jianji/v<版本号>` |
+| 发前预测 | [`skills/faqian-yuce`](./faqian-yuce) | 1.0.0 | 发布前用 100 个虚拟观众只看开头，预测 2 秒跳出率和 5 秒留存，指出开头哪一格在丢人；用自己后台数据校准，发前封存、发后核对。版本记录见 [`CHANGELOG.md`](./faqian-yuce/CHANGELOG.md)，标签 `faqian-yuce/v<版本号>` |
 
 ## 已收录
 
@@ -78,7 +79,7 @@ git submodule update --init --recursive
 ```bash
 cd ~ && git clone https://github.com/taoy800-dot/skill.git
 mkdir -p ~/.claude/skills
-for s in chaoji-jianji ui-ux-pro-max taste-skill impeccable frontend-design canvas-design theme-factory huashu-design video-shotcraft emilkowalski; do
+for s in chaoji-jianji faqian-yuce ui-ux-pro-max taste-skill impeccable frontend-design canvas-design theme-factory huashu-design video-shotcraft emilkowalski; do
   ln -s ~/skill/skills/$s ~/.claude/skills/$s
 done
 ```
@@ -92,7 +93,7 @@ C 盘空间紧张，所以仓库放在 E 盘，再用目录联接挂到用户目
 ```bat
 git clone https://github.com/taoy800-dot/skill.git E:\skill
 mkdir %USERPROFILE%\.claude\skills
-for %s in (chaoji-jianji ui-ux-pro-max taste-skill impeccable frontend-design canvas-design theme-factory huashu-design video-shotcraft emilkowalski) do mklink /J "%USERPROFILE%\.claude\skills\%s" "E:\skill\skills\%s"
+for %s in (chaoji-jianji faqian-yuce ui-ux-pro-max taste-skill impeccable frontend-design canvas-design theme-factory huashu-design video-shotcraft emilkowalski) do mklink /J "%USERPROFILE%\.claude\skills\%s" "E:\skill\skills\%s"
 ```
 
 重启 Claude Code 后生效。
@@ -112,6 +113,7 @@ for %s in (chaoji-jianji ui-ux-pro-max taste-skill impeccable frontend-design ca
 | 场景 | 调用 |
 | --- | --- |
 | 剪辑全流程（拆片、分镜、出画面、质检） | 超级剪辑 |
+| 发布前测开头留不留得住人、预测 2 秒跳出率 | 发前预测 |
 | 定风格、配色、字体 | ui-ux-pro-max、theme-factory |
 | 镜头设计 | video-shotcraft |
 | HTML 动画节奏、运镜 | huashu-design |
