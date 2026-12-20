@@ -11,6 +11,13 @@
 
 ## 已收录
 
+### 动画风格（低成本做绘本、科普小动画）
+
+| Skill | 目录 | 用途 | 许可证 | 在哪能跑 |
+| --- | --- | --- | --- | --- |
+| papercraft 立体纸雕 | [`skills/papercraft`](./papercraft) | 任意场景做成立体书纸雕 3D 小世界，可交互、可出动画；纯代码不用生图 | MIT，可商用 | claude.ai、Claude Code |
+| lemo-animi 定格动画 | [`skills/lemo-animi`](./lemo-animi) | 一句话生成定格动画短片，8 种手工材质 | **CC BY-NC 4.0 非商业**；公司宣传、广告、带货要另买授权 | Mac 的 Claude Code，需装好并登录 Codex（生图） |
+
 ### 审美类（设计与动效）
 
 超级剪辑 1.3.0 起引用这些包。各目录内 `UPSTREAM.md` 写明来源、提交号、许可证和删减范围。
@@ -58,6 +65,10 @@
 git submodule update --init --recursive
 ```
 
+## Skill 图谱
+
+全部 skill 的关系图、各自解决什么问题、调用次数和待办，见 `tools/我的skill图谱.html`（由 `tools/skill_map.py` 根据 `tools/图谱数据.json`、各 skill 的 CHANGELOG 和使用日志仓库里的 `skill调用记录.csv` 生成）。用了、改了或新收了 skill 后重新生成。
+
 ## 在 Claude 中使用（主要）
 
 ### 1. claude.ai 网页 / App（最省事）
@@ -79,7 +90,7 @@ git submodule update --init --recursive
 ```bash
 cd ~ && git clone https://github.com/taoy800-dot/skill.git
 mkdir -p ~/.claude/skills
-for s in chaoji-jianji faqian-yuce ui-ux-pro-max taste-skill impeccable frontend-design canvas-design theme-factory huashu-design video-shotcraft emilkowalski; do
+for s in chaoji-jianji faqian-yuce papercraft lemo-animi ui-ux-pro-max taste-skill impeccable frontend-design canvas-design theme-factory huashu-design video-shotcraft emilkowalski; do
   ln -s ~/skill/skills/$s ~/.claude/skills/$s
 done
 ```
@@ -93,7 +104,7 @@ C 盘空间紧张，所以仓库放在 E 盘，再用目录联接挂到用户目
 ```bat
 git clone https://github.com/taoy800-dot/skill.git E:\skill
 mkdir %USERPROFILE%\.claude\skills
-for %s in (chaoji-jianji faqian-yuce ui-ux-pro-max taste-skill impeccable frontend-design canvas-design theme-factory huashu-design video-shotcraft emilkowalski) do mklink /J "%USERPROFILE%\.claude\skills\%s" "E:\skill\skills\%s"
+for %s in (chaoji-jianji faqian-yuce papercraft lemo-animi ui-ux-pro-max taste-skill impeccable frontend-design canvas-design theme-factory huashu-design video-shotcraft emilkowalski) do mklink /J "%USERPROFILE%\.claude\skills\%s" "E:\skill\skills\%s"
 ```
 
 重启 Claude Code 后生效。
@@ -114,6 +125,8 @@ for %s in (chaoji-jianji faqian-yuce ui-ux-pro-max taste-skill impeccable fronte
 | --- | --- |
 | 剪辑全流程（拆片、分镜、出画面、质检） | 超级剪辑 |
 | 发布前测开头留不留得住人、预测 2 秒跳出率 | 发前预测 |
+| 立体书纸雕风格的互动绘本、3D 小世界 | papercraft |
+| 黏土、羊毛毡等定格动画小短片（非商业） | lemo-animi |
 | 定风格、配色、字体 | ui-ux-pro-max、theme-factory |
 | 镜头设计 | video-shotcraft |
 | HTML 动画节奏、运镜 | huashu-design |
