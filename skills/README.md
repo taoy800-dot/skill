@@ -6,7 +6,8 @@
 
 | Skill | 目录 | 版本 | 说明 |
 | --- | --- | --- | --- |
-| 超级剪辑 | [`skills/chaoji-jianji`](./chaoji-jianji) | 1.3.0 | 产品宣传片的剪辑手册：拆对标视频、阶段闸门、开头钩子、气口精剪、审美增强（运镜预算、缓动、去 AI 味、手机可读）、用代码出画面、每秒质检。版本记录见 [`CHANGELOG.md`](./chaoji-jianji/CHANGELOG.md)，标签 `chaoji-jianji/v<版本号>` |
+| 超级剪辑 | [`skills/chaoji-jianji`](./chaoji-jianji) | 1.4.0 | 产品宣传片的剪辑手册：拆对标视频、阶段闸门、开头钩子、气口精剪、审美增强（运镜预算、缓动、去 AI 味、手机可读）、用代码出画面、每秒质检。版本记录见 [`CHANGELOG.md`](./chaoji-jianji/CHANGELOG.md)，标签 `chaoji-jianji/v<版本号>` |
+| 发前预测 | [`skills/faqian-yuce`](./faqian-yuce) | 1.0.0 | 发布前用 100 个虚拟观众只看开头，预测 2 秒跳出率和 5 秒留存，指出开头哪一格在丢人；用自己后台数据校准，发前封存、发后核对。版本记录见 [`CHANGELOG.md`](./faqian-yuce/CHANGELOG.md)，标签 `faqian-yuce/v<版本号>` |
 
 ## 已收录
 
@@ -56,6 +57,76 @@
 ```powershell
 git submodule update --init --recursive
 ```
+
+## 在 Claude 中使用（主要）
+
+### 1. claude.ai 网页 / App（最省事）
+
+不用装任何东西。在对话里直接说要做什么，Claude 会从本仓库拉最新版来用：
+
+- 「用超级剪辑拆这个视频」（附上视频）
+- 「按超级剪辑做一条 XX 产品的 60 秒宣传片」
+- 「用 impeccable 审一下这一版，挑出最难看的三处」
+- 「用 ui-ux-pro-max 给这个产品定一套配色和字体」
+- 「用 video-shotcraft 的镜头配方设计开场」
+
+把超级剪辑装成账号里的 skill，所有对话都能自动用上：在对话里让 Claude 打包 `chaoji-jianji.skill`，在文件卡片上保存（需要组织允许）。其余审美类的包体积较大，留在仓库里按需调用即可。
+
+### 2. Claude Code（Mac）
+
+首次安装（用链接而不是复制，以后只需更新仓库）：
+
+```bash
+cd ~ && git clone https://github.com/taoy800-dot/skill.git
+mkdir -p ~/.claude/skills
+for s in chaoji-jianji faqian-yuce ui-ux-pro-max taste-skill impeccable frontend-design canvas-design theme-factory huashu-design video-shotcraft emilkowalski; do
+  ln -s ~/skill/skills/$s ~/.claude/skills/$s
+done
+```
+
+重启 Claude Code 后，直接说「用超级剪辑……」即可调用。
+
+### 3. Claude Code（Windows，文件放 E 盘）
+
+C 盘空间紧张，所以仓库放在 E 盘，再用目录联接挂到用户目录，不占 C 盘空间。在 cmd 中执行：
+
+```bat
+git clone https://github.com/taoy800-dot/skill.git E:\skill
+mkdir %USERPROFILE%\.claude\skills
+for %s in (chaoji-jianji faqian-yuce ui-ux-pro-max taste-skill impeccable frontend-design canvas-design theme-factory huashu-design video-shotcraft emilkowalski) do mklink /J "%USERPROFILE%\.claude\skills\%s" "E:\skill\skills\%s"
+```
+
+重启 Claude Code 后生效。
+
+### 更新
+
+| 环境 | 命令 |
+| --- | --- |
+| Mac | `cd ~/skill && git pull` |
+| Windows | `cd /d E:\skill && git pull` |
+| claude.ai | 自动使用仓库最新版；账号里装的超级剪辑需要重新打包保存一次 |
+
+### 什么时候用哪个
+
+不用记：超级剪辑第 2C 节和 `chaoji-jianji/references/审美蒸馏-设计与动效.md` 第 11 节有对照表，Claude 会按场景自己调用。
+
+| 场景 | 调用 |
+| --- | --- |
+| 剪辑全流程（拆片、分镜、出画面、质检） | 超级剪辑 |
+| 发布前测开头留不留得住人、预测 2 秒跳出率 | 发前预测 |
+| 定风格、配色、字体 | ui-ux-pro-max、theme-factory |
+| 镜头设计 | video-shotcraft |
+| HTML 动画节奏、运镜 | huashu-design |
+| 审片挑毛病、加强 / 收敛 | impeccable |
+| 动效手感（缓动、时长） | emilkowalski |
+| 封面、海报 | canvas-design |
+| 去 AI 味的整体判断 | taste-skill、frontend-design |
+
+### 费用提醒
+
+- 以上包本身都免费（MIT / Apache-2.0，可商用）；超级剪辑的出片流程（网页逐帧截图 + ffmpeg）也免费。
+- **Remotion**（video-shotcraft 的视频工程用到）：个人和 3 人以内的公司免费；4 人及以上（含承包商、创始人）商用需购买公司许可，详见 [remotion.dev 许可说明](https://www.remotion.dev/docs/license/pricing)。只看镜头配方和审美规则不涉及。
+- 配置了自己的 API 密钥才会花钱的可选功能：花叔的配音（豆包语音）、AI 审片（火山方舟）；video-shotcraft 的一键发布（Upload-Post）。不配密钥就不会调用。
 
 ## 在 Codex 中安装
 
