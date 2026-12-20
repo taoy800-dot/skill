@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的 skill 图谱</title>
+<meta name="claude:search" content="一张个人 skill 图谱：把自制、收藏和提炼过的全部 skill 按类别画成会动的放射状关系图，每个 skill 写清能解决什么问题、怎么一句话叫它、被调用了几次、最近怎么变的。可以按遇到的问题查找，搜索和筛选用过没用过。像一份带关系图的技能地图和使用记录。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f4efec);--mute:light-dark(#5d5d5d,#a89f9a);--line:light-dark(#e4e1de,#332824);--acc:#ff4a1c;--pane:light-dark(#f6f4f2,#1b1411)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans","PingFang SC","Noto Sans SC",sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Sofia Sans Condensed","PingFang SC","Noto Sans SC",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:14px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.4fr);gap:clamp(16px,3vw,40px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{color:var(--mute);margin:14px 0 0;max-width:34em}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:26px}
+.kpi .big{font-size:clamp(36px,5vw,56px)}
+.kpi .hot{color:var(--acc)}
+.kpi span{display:block;color:var(--mute);font-size:14px}
+#map{width:100%;height:clamp(500px,60vw,660px);display:block}
+#map text{font-size:13px;fill:var(--ink)}
+#map .hub{font-weight:600;font-size:14px}
+#map .node{cursor:pointer}
+#map .node:hover circle,#map .node:focus circle{stroke-width:4}
+#map .grow{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.16,1,.3,1) both}
+#map .ray{stroke-dasharray:600;stroke-dashoffset:600;animation:ray 1s cubic-bezier(.16,1,.3,1) forwards}
+#map .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes ray{to{stroke-dashoffset:0}}
+@keyframes pulse{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+.hint{color:var(--mute);font-size:13px;margin:6px 0 0;text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap hero">
+ <div>
+  <h1 id="headline">我的 skill 图谱</h1>
+  <p id="lede"></p>
+  <div class="kpi" id="kpi"></div>
+ </div>
+ <div>
+  <svg id="map" role="img" aria-label="skill 关系图：中心是我，外圈是类别和各个 skill，实心圆点是用过的，越大调用越多"></svg>
+  <p class="hint">实心 = 用过（越大次数越多）· 空心 = 还没用过 · 虚线圈 = 这周新加 · 点圆点看详情</p>
+ </div>
+</div></section>
+
+<style>
+.need{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 28px}
+.need button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;min-height:44px;cursor:pointer}
+.need button:hover b{color:var(--acc)}
+.need b{font-weight:600;white-space:nowrap}
+.need span{color:var(--ink)}
+</style>
+<section class="band" style="background:var(--pane)"><div class="wrap">
+ <h2>遇到这些问题时，叫它</h2>
+ <div class="need" id="need"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.todo,.tl{list-style:none;margin:0;padding:0}
+.todo li{padding:12px 0;border-top:1px solid var(--line)}
+.todo b{color:var(--acc);font-weight:600;margin-right:6px}
+.todo a{color:inherit}
+.tl li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tl time{color:var(--mute);font-variant-numeric:tabular-nums}
+.tl i{font-style:normal;font-weight:600}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="wrap two">
+ <div><h2>该做的事</h2><ul class="todo" id="todo"></ul></div>
+ <div><h2>最近变化</h2><ul class="tl" id="tl"></ul></div>
+</div></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}
+.bar h2{margin:0 auto 0 0}
+.bar input{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;width:min(260px,100%)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat{margin-top:34px}
+.cat h3{font-size:20px;margin:0 0 4px}
+.cat>p{color:var(--mute);margin:0 0 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg);display:flex;flex-direction:column;gap:10px;transition:outline-color .3s}
+.card.flash{outline:3px solid var(--acc)}
+.top{display:flex;gap:12px;align-items:flex-start}
+.top h4{margin:0;font-size:19px;line-height:1.25;flex:1}
+.calls{text-align:right;line-height:1}
+.calls .big{font-size:34px}
+.calls .big.zero{color:var(--mute)}
+.calls small{display:block;color:var(--mute);font-size:13px;margin-top:4px;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.tag.st{border-color:currentColor}
+.st.在用{color:#1f8a4c}.st.新增{color:var(--acc)}.st.限用{color:#b7791f}.st.停用,.st.暂停{color:var(--mute)}.st.收录,.st.保留,.st.已提炼{color:var(--ink)}
+.ps{display:grid;gap:6px}
+.ps div{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px;font-size:15px}
+.ps em{font-style:normal;font-weight:600;font-size:13px;padding-top:2px}
+.ps .q em{color:var(--mute)}.ps .a em{color:var(--acc)}
+.ask{display:flex;flex-wrap:wrap;gap:6px}
+.ask button{font-size:14px;min-height:36px;padding:4px 10px;border-radius:8px;border:1px dashed var(--line);background:var(--pane);cursor:pointer;text-align:left}
+.meta{font-size:13px;color:var(--mute)}
+.warn{font-size:14px;color:var(--acc)}
+details{font-size:14px}details summary{cursor:pointer;color:var(--mute);min-height:32px;padding-top:4px}
+details ul{margin:6px 0 0;padding-left:18px}details li{margin:4px 0}
+details code{font-size:13px;color:var(--ink)}
+.foot{color:var(--mute);font-size:13px;margin-top:30px}
+</style>
+<section class="band" style="background:var(--pane)"><div class="wrap">
+ <div class="bar">
+  <h2>全部 skill</h2>
+  <input id="q" type="search" placeholder="搜名字、问题或说法" aria-label="搜索 skill">
+  <div class="chips" id="chips"></div>
+ </div>
+ <div id="list"></div>
+ <p class="foot" id="foot"></p>
+</div></section>
+
+<script>
+{
+const D={"categories": [{"id": "own", "name": "自制", "note": "自己的 skill，有版本记录，所有对话都能用"}, {"id": "anim", "name": "动画风格", "note": "不用视频模型，低成本做绘本、科普小动画"}, {"id": "design", "name": "审美与设计", "note": "定风格、配色、去 AI 味、审片"}, {"id": "motion", "name": "动效与视频工程", "note": "动画节奏、镜头语言、用代码渲染视频"}, {"id": "tools", "name": "生产工具", "note": "文案、翻译配音、采集评论、全网调研"}, {"id": "aitoearn", "name": "AiToEarn 内置", "note": "AiToEarn 平台里的 13 个能力，默认暂停"}], "skills": [{"id": "chaoji-jianji", "name": "超级剪辑", "cat": "own", "status": "在用", "problem": "做产品宣传片没章法：不知道怎么拆对标、开头留不住人、画面不统一、成片有瑕疵没发现", "solve": "一套从拆对标视频到每秒质检的手册：阶段闸门防跳步，开头钩子、气口精剪、代码出画面、黑金版式，交付前自动检查黑屏卡顿和字幕遮挡", "ask": ["拆一下这个参考视频", "按超级剪辑做一条 XX 产品的宣传片", "质检一下这个成片"], "where": "claude.ai（已存入账号）· Claude Code", "license": "自制", "todo": ["规格书字幕 48px 低于手机可读线 56px，要不要改", "E 盘本地副本还是 1.1.0，需要时让 Claude 发新包覆盖"], "calls": 5, "last": "2026-12-20", "callsList": [{"d": "2026-12-20", "t": "逐帧拆解《两个超绝 Skill 做小动画》", "p": "超级剪辑"}, {"d": "2026-12-20", "t": "逐帧拆解《短视频流量根本不是靠运气》", "p": "超级剪辑"}, {"d": "2026-12-13", "t": "参考超级剪辑做 2 个选题的 HTML 视频 demo", "p": "测试题开发项目"}, {"d": "2026-12-10", "t": "《液位开关怎么选》黑金版（对齐参考视频质感）", "p": "超级剪辑"}, {"d": "2026-12-10", "t": "按 skill 重制《液位开关怎么选》整改版", "p": "超级剪辑"}], "ver": "1.4.0", "history": [{"d": "2026-12-20", "t": "升到 1.4.0：新增 references/参考视频拆解-实验叙事数据片.md"}, {"d": "2026-12-12", "t": "升到 1.3.0：接入八个热门的设计、动效 skill"}, {"d": "2026-12-12", "t": "升到 1.2.0：蒸馏喂鱼开源项目 [weiyu-vibevideo-skills](https"}, {"d": "2026-12-10", "t": "升到 1.1.0：第二条参考视频《百万播放背后，我怎样让 AI 剪出质感》的拆解并入。"}, {"d": "2026-12-09", "t": "升到 1.0.0：第一版：蒸馏《把 Claude 的剪辑审美蒸馏了》。"}], "isNew": false}, {"id": "faqian-yuce", "name": "发前预测", "cat": "own", "status": "新增", "problem": "视频发出去全靠赌，不知道开头能不能留住人，发了才知道 2 秒跳出率", "solve": "发布前让 100 个虚拟观众只看开头，谁想划走谁的座位灭灯，算出 2 秒跳出率和 5 秒留存，指出哪半秒在丢人；用你的后台数据校准，发前封存、发后核对", "ask": ["发之前测一下这条", "这两版开头哪个更留人", "用发前预测校准这些（附旧片后台截图）"], "where": "claude.ai（已存入账号）· Claude Code", "license": "自制", "todo": ["先用 10 条以上旧片的后台数据校准，之前算出的百分比不能当真", "账本固定放 E:\\Claude超级剪辑\\账本"], "calls": 0, "last": "", "callsList": [], "ver": "1.0.0", "history": [{"d": "2026-12-20", "t": "升到 1.0.0：从参考视频「短视频流量根本不是靠运气……用 GPT-6.3 Astra 预测准」逐帧拆解、转写旁白后提炼成 skill。"}], "isNew": true}, {"id": "papercraft", "name": "papercraft 立体纸雕", "cat": "anim", "status": "新增", "problem": "想做立体书那种纸雕小世界，以前要 3D 建模加交互开发，成本很高", "solve": "描述一个场景，就用代码搭出纸片会一块块翻起来的 3D 立体书世界，可交互，也能录成动画短片；不用生图，哪里都能跑", "ask": ["用 papercraft 做一个秋天村庄的纸雕动画", "做个立体书风格的互动绘本"], "where": "claude.ai · Claude Code（纯代码）", "license": "MIT，可商用", "upstream": "xikhar/papercraft 0.8.1", "added": "2026-12-20", "todo": [], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-12-20", "t": "收进仓库"}], "isNew": true}, {"id": "lemo-animi", "name": "lemo-animi 定格动画", "cat": "anim", "status": "限用", "problem": "想给孩子做绘本动画或科普小片，但视频模型贵、积分烧得快", "solve": "一句话写故事、出分镜，让 AI 画出角色和场景，再用代码一帧帧动起来，做成定格动画；自带黏土、纸艺、铁皮玩具、羊毛毡、硬纸壳、木偶、钩织、拼布 8 种材质", "ask": ["用 lemo-animi 做一个企鹅煎蛋的黏土动画", "给孩子做个 40 秒的钩织风寓言小片"], "where": "只能在 Mac 的 Claude Code 里跑：要装好并登录 Codex（靠它画图），首次安装约 1.7 GB", "license": "CC BY-NC 4.0：非商业免费；公司宣传、广告、带货要另买授权", "upstream": "lemomo-ai/lemo-animi", "added": "2026-12-20", "todo": ["不要用在公司产品宣传片上（要商业授权）", "发布时写上 lemo-animi by Lemomo (LemoLab)"], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-12-20", "t": "收进仓库"}], "isNew": true}, {"id": "ui-ux-pro-max", "name": "UI/UX Pro Max", "cat": "design", "status": "收录", "problem": "新产品片不知道用什么配色、字体、风格，凭感觉选容易土", "solve": "查风格、配色、字体、动效数据库，一条命令按产品类型和行业生成一整套设计系统", "ask": ["用 ui-ux-pro-max 给这个产品定配色和字体"], "where": "claude.ai（按需从仓库拉）· Claude Code", "license": "MIT", "added": "2026-12-12", "todo": [], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-12-12", "t": "收进仓库"}], "isNew": false}, {"id": "impeccable", "name": "Impeccable", "cat": "design", "status": "收录", "problem": "觉得这版不好看，但说不出哪里不好、该怎么改", "solve": "像资深设计师审稿：挑出问题、按严重程度排序，再用加强、收敛、做减法、打磨等命令逐项改", "ask": ["用 impeccable 审一下这一版，挑最难看的三处"], "where": "claude.ai（按需从仓库拉）· Claude Code", "license": "Apache-2.0", "added": "2026-12-12", "todo": [], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-12-12", "t": "收进仓库"}], "isNew": false}, {"id": "taste-skill", "name": "Taste Skill", "cat": "design", "status": "收录", "problem": "做出来的东西一眼就是 AI 做的，模板味重", "solve": "按「反 AI 味」清单判断和重做：去掉模板装饰、换掉默认配色、调整变化度、动效强度和信息密度", "ask": ["用 taste-skill 看看这页哪里有 AI 味"], "where": "claude.ai（按需从仓库拉）· Claude Code", "license": "MIT", "added": "2026-12-12", "todo": [], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-12-12", "t": "收进仓库"}], "isNew": false}, {"id": "frontend-design", "name": "Frontend Design", "cat": "design", "status": "收录", "problem": "HTML 页面、动画页做得平庸，看起来都一个样", "solve": "Anthropic 官方方法：先定一个鲜明的审美方向，再在字体、配色、布局上做有主张的选择", "ask": ["用 frontend-design 重做这个页面"], "where": "claude.ai · Claude Code", "license": "Apache-2.0", "added": "2026-12-12", "todo": [], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-12-12", "t": "收进仓库"}], "isNew": false}, {"id": "canvas-design", "name": "Canvas Design", "cat": "design", "status": "收录", "problem": "要做视频封面、海报、静态主视觉", "solve": "Anthropic 官方方法：先写一段设计理念，再按它画出原创的海报或封面，导出 PNG 或 PDF", "ask": ["用 canvas-design 做这条片子的封面"], "where": "claude.ai · Claude Code", "license": "Apache-2.0", "added": "2026-12-12", "todo": [], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-12-12", "t": "收进仓库"}], "isNew": false}, {"id": "theme-factory", "name": "Theme Factory", "cat": "design", "status": "收录", "problem": "想快速给一份材料或页面套一套好看的配色和字体", "solve": "Anthropic 官方的 10 套现成主题，先看样张再选，一键套用", "ask": ["用 theme-factory 给我几套主题选"], "where": "claude.ai · Claude Code", "license": "Apache-2.0", "added": "2026-12-12", "todo": [], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-12-12", "t": "收进仓库"}], "isNew": false}, {"id": "huashu-design", "name": "花叔 Design", "cat": "motion", "status": "收录", "problem": "做 HTML 动画或产品发布动画，节奏平、镜头乱、不知道从哪下手", "solve": "先出三个不同方向让你选，再按「慢-快-爆-停」节奏和运镜预算做动画，打磨两轮后导出 MP4", "ask": ["用花叔的方法给我出三个方向"], "where": "claude.ai · Claude Code", "license": "MIT（配音、AI 审片要自己的 API 密钥才计费）", "added": "2026-12-12", "todo": [], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-12-12", "t": "收进仓库"}], "isNew": false}, {"id": "video-shotcraft", "name": "Video Shotcraft", "cat": "motion", "status": "收录", "problem": "产品宣传片镜头没电影感，不知道一个镜头该怎么拍", "solve": "一套电影感镜头配方（推拉、环绕、特写、合影收尾）和审美判例，带音效找寻和对齐", "ask": ["用 video-shotcraft 的镜头配方设计开场"], "where": "Claude Code（视频工程要 Remotion）", "license": "Apache-2.0；Remotion 4 人以上公司商用要买许可", "added": "2026-12-12", "todo": ["只看镜头配方免费；用它的 Remotion 工程出商用片前先确认许可"], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-12-12", "t": "收进仓库"}], "isNew": false}, {"id": "emilkowalski", "name": "Emil 动效（22 个）", "cat": "motion", "status": "收录", "problem": "动画做出来手感不对：太慢、太硬、乱动、点不动", "solve": "一组动效工匠的方法：该不该动、用什么缓动和时长、多个元素怎么编排、怎么审查和删减动画", "ask": ["用 Emil 的标准检查这段动画"], "where": "claude.ai · Claude Code", "license": "MIT", "added": "2026-12-12", "todo": [], "subs": [["animate", "从零做一个动画：先判断该不该动、为什么动"], ["review-animations", "按十条标准挑动画毛病"], ["improve-animations", "通盘体检动画代码，给出改进计划"], ["remove-animations", "删掉不需要的动画"], ["choreograph", "多个元素一起动时，谁先谁后、重叠多少"], ["find-animation-opportunities", "找出该动却没动的地方"], ["interrupt-ui", "动画被打断时不跳、不卡"], ["animation-performance", "动画掉帧、卡顿"], ["animation-vocabulary", "说不清想要的效果，帮你找到准确术语"], ["apple-design", "想要苹果那种流畅、有物理感的动效"], ["gestures", "拖动、滑动、抽屉要跟手"], ["emil-design-eng", "界面打磨的整体思路"], ["prototype", "一次做几版不同方案对比挑选"], ["break-ui", "用极端数据试着把界面弄坏"], ["fix-layout-shift", "页面加载时内容乱跳"], ["mobile-native", "网页在手机上像原生应用"], ["pick-ui-library", "选哪个前端组件库"], ["ask-sonner", "Sonner 提示框库用法"], ["animate-expo", "React Native / Expo 里做动画"], ["write-swift", "写 Swift 代码"], ["learn-taste", "把你改过的设计意见沉淀成规则"], ["ask-emil", "不知道用哪个，问它"]], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-12-12", "t": "收进仓库"}], "isNew": false}, {"id": "remotion", "name": "Remotion 官方（14 个）", "cat": "motion", "status": "暂停", "problem": "想用代码（React）写视频，需要字幕、地图、素材组件、渲染导出", "solve": "Remotion 官方的一套用法：建项目、写动画、配字幕、预览、导出视频或时间线", "ask": ["用 Remotion 写这段动画"], "where": "Claude Code", "license": "仓库里有 remotion-best-practices 原包（10-14 收录）；其余 13 个上游没写许可证，只提炼方法；4 人以上公司商用要买 Remotion 许可", "added": "2026-10-14", "todo": ["和现有出片流程重叠，11-06 标为暂停"], "subs": [["remotion-best-practices", "总入口，告诉你该用哪个"], ["remotion-create", "新建一个视频项目"], ["remotion-markup", "内容、动画、特效的写法"], ["remotion-captions", "转写并做动态字幕"], ["remotion-elements", "装现成的标题、背景、图表组件"], ["remotion-maps", "地图动画"], ["remotion-interactivity", "让图层在编辑器里可调"], ["remotion-studio", "预览视频"], ["remotion-render", "导出视频、静帧或时间线"], ["remotion-multimedia", "处理音视频文件"], ["remotion-saas", "用 Remotion 做应用"], ["remotion-docs", "查官方文档"], ["remotion-upgrade", "升级版本"], ["remotion-license", "许可证问题"]], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-10-14", "t": "收进仓库"}], "isNew": false}, {"id": "hyperframes", "name": "HyperFrames（8 个）", "cat": "motion", "status": "暂停", "problem": "想用 HTML 直接做宣传片、讲解片、字幕片并渲染成视频", "solve": "一整套用 HTML 做视频的框架：入口、动画、混音、命令行、核心结构、创意方向、运镜关键帧、组件库", "ask": ["用 HyperFrames 做这条片"], "where": "Claude Code · Codex", "license": "见各目录", "added": "2026-10-14", "todo": ["和现有出片流程重叠，11-06 标为暂停"], "subs": [["hyperframes", "总入口：做、改、渲染任何视频"], ["hyperframes-animation", "动画规则和场景转场"], ["hyperframes-audio", "淡入淡出、闪避、混音"], ["hyperframes-cli", "命令行：预览、检查、渲染"], ["hyperframes-core", "项目结构和时间轴写法"], ["hyperframes-creative", "配色、字体、旁白、节拍"], ["hyperframes-keyframes", "推近、拉远、运镜"], ["hyperframes-registry", "装现成的效果和组件"]], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-10-14", "t": "收进仓库"}], "isNew": false}, {"id": "weiyu", "name": "喂鱼 vibevideo（5 个）", "cat": "motion", "status": "已提炼", "problem": "口播、直播切片剪得拖沓，开头不抓人，包装没风格", "solve": "方法已提炼进超级剪辑 1.2.0（第 2B 节）：选题重构、开头包、气口精剪、人后大字和圆窗关系图两种版式", "ask": ["按超级剪辑的口播方法剪这条直播切片"], "where": "通过超级剪辑使用", "license": "CC BY-NC-SA（非商业），所以只提炼方法、没收原包", "upstream": "sakuraoxo-clio/weiyu-vibevideo-skills", "added": "2026-12-12", "todo": [], "subs": [["hook-opening", "写开头、改开头：多版钩子加开头包"], ["live-clip", "直播切片四步：选题、开头、精剪、包装"], ["remotion-cut", "不走剪映的口播粗剪和气口精剪"], ["behind-word-viz", "人后大字包装风格"], ["pip-board-viz", "圆窗关系图包装风格"]], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-12-12", "t": "方法提炼进超级剪辑"}], "isNew": false}, {"id": "copywriting", "name": "Copywriting 文案", "cat": "tools", "status": "在用", "problem": "产品介绍、落地页、标题写不出彩", "solve": "按营销文案方法写或改写：落地页、产品页、标题、行动号召", "ask": ["帮这个产品写一版落地页文案"], "where": "claude.ai · Claude Code · Codex", "license": "见目录", "added": "2026-10-14", "todo": [], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-10-14", "t": "收进仓库"}], "isNew": false}, {"id": "pyvideotrans", "name": "pyVideoTrans 视频翻译", "cat": "tools", "status": "在用", "problem": "要把中文片子做成英文或其他语言版", "solve": "转写、翻译字幕、配音，一条流程出外语版", "ask": ["把这条片子做成英文版"], "where": "本机装了 pyVideoTrans 的电脑", "license": "见目录", "added": "2026-10-14", "todo": [], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-10-14", "t": "收进仓库"}], "isNew": false}, {"id": "media-crawler-easy", "name": "MediaCrawler 评论采集", "cat": "tools", "status": "限用", "problem": "想知道观众在评论里说什么、竞品为什么火", "solve": "批量采集抖音、小红书、B 站、快手、微博、贴吧、知乎的评论做分析", "ask": ["采集这个视频下的评论做分析"], "where": "本机", "license": "非商用：只做竞品分析，抓到的内容不进成片", "added": "2026-10-14", "todo": [], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-10-14", "t": "收进仓库"}], "isNew": false}, {"id": "agent-reach", "name": "Agent Reach 全网调研", "cat": "tools", "status": "保留", "problem": "要全网查资料、看大家怎么评价一个东西", "solve": "一句话发起全网调研，汇总各平台的讨论和评价", "ask": ["全网调研一下 XX"], "where": "本机", "license": "见目录", "added": "2026-10-14", "todo": [], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-10-14", "t": "收进仓库"}], "isNew": false}, {"id": "moneyprinterturbo-video", "name": "MoneyPrinterTurbo", "cat": "tools", "status": "停用", "problem": "想按一个主题自动生成整条视频", "solve": "自动写稿、配音，用素材库视频拼成片", "ask": [], "where": "本机", "license": "见目录", "added": "2026-10-14", "todo": ["画面和产品无关，达不到宣传片质感，11-06 停用"], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-10-14", "t": "收进仓库"}], "isNew": false}, {"id": "aitoearn", "name": "AiToEarn（13 个）", "cat": "aitoearn", "status": "暂停", "problem": "要批量处理视频素材：剪、拼、翻译、去字幕、换风格、抽封面", "solve": "AiToEarn 平台里的 13 个现成能力，按需调用", "ask": [], "where": "AiToEarn 平台", "license": "MIT", "added": "2026-10-14", "todo": ["默认暂停；其中生视频只准生成背景氛围，不准生成产品本体"], "subs": [["analyzing-videos", "分析视频内容、提取高光和摘要"], ["composing-videos", "把多段视频和图片拼成一条，可加背景音乐"], ["crawling-social-media", "从 B 站、YouTube 等下载视频"], ["editing-images", "加二维码、Logo、水印，裁剪调色"], ["editing-videos", "剪切、加字、贴纸、滤镜、转场"], ["extracting-thumbnails", "从视频里抽封面"], ["generating-drama-recaps", "短剧解说：自动配解说词和配音"], ["generating-images", "AI 生图"], ["generating-videos", "AI 生视频（只准做背景氛围）"], ["managing-content", "上传、草稿、素材库管理"], ["removing-subtitles", "去掉视频里烧进去的字幕"], ["transferring-video-styles", "实拍变动漫、漫画、3D 卡通"], ["translating-videos", "翻译视频：字幕、克隆声音、对口型"]], "calls": 0, "last": "", "callsList": [], "ver": "", "history": [{"d": "2026-10-14", "t": "收进仓库"}], "isNew": false}], "links": [["chaoji-jianji", "faqian-yuce"], ["chaoji-jianji", "ui-ux-pro-max"], ["chaoji-jianji", "impeccable"], ["chaoji-jianji", "video-shotcraft"], ["chaoji-jianji", "huashu-design"], ["chaoji-jianji", "emilkowalski"], ["chaoji-jianji", "taste-skill"], ["chaoji-jianji", "weiyu"], ["chaoji-jianji", "remotion"]], "global_todo": [{"t": "合并 skill 仓库分支 faqian-yuce 到 main（含发前预测、papercraft、lemo-animi、README 使用说明）", "link": "https://github.com/taoy800-dot/skill/compare/main...faqian-yuce"}, {"t": "PR #1（11-06 给各 skill 标的使用状态）还没合并；图里的「暂停 / 停用 / 限用」来自它", "link": "https://github.com/taoy800-dot/skill/pull/1"}, {"t": "版本标签只在 Claude 这边：在 Mac 上 git pull 后补 tag，再 git push origin --tags", "link": ""}], "status_note": "状态来自 11-06 的标注（PR #1）和之后的收录记录", "count_rule": "调用次数 = 使用日志里记录到用这个 skill 实际干活的任务数，从 12 月开始记；在 Codex 或别处的使用没有计入", "timeline": [{"d": "2026-12-20", "who": "超级剪辑", "t": "升到 1.4.0：新增 references/参考视频拆解-实验叙事数据片.md"}, {"d": "2026-12-20", "who": "发前预测", "t": "升到 1.0.0：从参考视频「短视频流量根本不是靠运气……用 GPT-6.3 Astra 预测准」逐帧拆解、转写旁白后提炼成 skill。"}, {"d": "2026-12-20", "who": "papercraft、lemo-animi", "t": "收进仓库"}, {"d": "2026-12-12", "who": "超级剪辑", "t": "升到 1.3.0：接入八个热门的设计、动效 skill"}, {"d": "2026-12-12", "who": "超级剪辑", "t": "升到 1.2.0：蒸馏喂鱼开源项目 [weiyu-vibevideo-skills](https"}, {"d": "2026-12-12", "who": "UI/UX、Impeccable、Taste、Frontend、Canvas、Theme、花叔、Video、Emil", "t": "收进仓库"}, {"d": "2026-12-12", "who": "喂鱼", "t": "方法提炼进超级剪辑"}, {"d": "2026-12-10", "who": "超级剪辑", "t": "升到 1.1.0：第二条参考视频《百万播放背后，我怎样让 AI 剪出质感》的拆解并入。"}, {"d": "2026-12-09", "who": "超级剪辑", "t": "升到 1.0.0：第一版：蒸馏《把 Claude 的剪辑审美蒸馏了》。"}, {"d": "2026-10-14", "who": "Remotion、HyperFrames、Copywriting、pyVideoTrans、MediaCrawler、Agent、MoneyPrinterTurbo、AiToEarn", "t": "收进仓库"}], "todos": [{"who": "仓库", "t": "合并 skill 仓库分支 faqian-yuce 到 main（含发前预测、papercraft、lemo-animi、README 使用说明）", "link": "https://github.com/taoy800-dot/skill/compare/main...faqian-yuce"}, {"who": "仓库", "t": "PR #1（11-06 给各 skill 标的使用状态）还没合并；图里的「暂停 / 停用 / 限用」来自它", "link": "https://github.com/taoy800-dot/skill/pull/1"}, {"who": "仓库", "t": "版本标签只在 Claude 这边：在 Mac 上 git pull 后补 tag，再 git push origin --tags", "link": ""}, {"who": "超级剪辑", "t": "规格书字幕 48px 低于手机可读线 56px，要不要改", "link": ""}, {"who": "超级剪辑", "t": "E 盘本地副本还是 1.1.0，需要时让 Claude 发新包覆盖", "link": ""}, {"who": "发前预测", "t": "先用 10 条以上旧片的后台数据校准，之前算出的百分比不能当真", "link": ""}, {"who": "发前预测", "t": "账本固定放 E:\\Claude超级剪辑\\账本", "link": ""}, {"who": "lemo-animi", "t": "不要用在公司产品宣传片上（要商业授权）", "link": ""}, {"who": "lemo-animi", "t": "发布时写上 lemo-animi by Lemomo (LemoLab)", "link": ""}, {"who": "Video", "t": "只看镜头配方免费；用它的 Remotion 工程出商用片前先确认许可", "link": ""}, {"who": "Remotion", "t": "和现有出片流程重叠，11-06 标为暂停", "link": ""}, {"who": "HyperFrames", "t": "和现有出片流程重叠，11-06 标为暂停", "link": ""}, {"who": "MoneyPrinterTurbo", "t": "画面和产品无关，达不到宣传片质感，11-06 停用", "link": ""}, {"who": "AiToEarn", "t": "默认暂停；其中生视频只准生成背景氛围，不准生成产品本体", "link": ""}], "generated": "2026-12-20"};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const S=D.skills;
+const used=S.filter(s=>s.calls>0), newOnes=S.filter(s=>s.isNew);
+const cnt=S.reduce((a,s)=>a+s.calls,0), leaves=S.reduce((a,s)=>a+(s.subs?s.subs.length:1),0);
+const unusedLeaves=S.filter(s=>!s.calls).reduce((a,s)=>a+(s.subs?s.subs.length:1),0);
+
+$('headline').textContent=`${leaves} 个 skill，真正用过的${used.length?'只有'+used.map(s=>s.name).join('、'):'还没有'}`;
+$('lede').textContent=`${newOnes.length?'这周新加了 '+newOnes.map(s=>s.name).join('、')+'。':''}下面按「遇到什么问题」列出了每一个，复制一句话发给 Claude 就能用。更新于 ${D.generated}。`;
+$('kpi').innerHTML=[[leaves,'个 skill（含包里的子 skill）',''],[cnt,'次调用记录','hot'],[used.length,'个用过',''],[unusedLeaves,'个还没用过','hot']]
+ .map(([n,l,c])=>`<div><div class="big ${c}">${n}</div><span>${esc(l)}</span></div>`).join('');
+
+const short=s=>s.name.replace(/（.*?）/,'').split(' ')[0].replace('MoneyPrinterTurbo','MoneyPrinter');
+$('need').innerHTML=S.filter(s=>s.status!=='停用').map(s=>`<button type="button" data-go="${esc(s.id)}"><span>${esc(s.problem)}</span><b>${esc(short(s))} →</b></button>`).join('');
+$('todo').innerHTML=D.todos.map(t=>`<li><b>${esc(t.who)}</b>${t.link?`<a href="${esc(t.link)}">${esc(t.t)}</a>`:esc(t.t)}</li>`).join('');
+$('tl').innerHTML=D.timeline.map(e=>`<li><time>${esc(e.d.slice(5))}</time><div><i>${esc(e.who)}</i> ${esc(e.t)}</div></li>`).join('');
+
+const filters=[['all','全部'],['used','用过的'],['unused','没用过'],['todo','有提醒'],['limit','限用 / 暂停 / 停用']];
+let f='all';
+try{f=localStorage.getItem('skillmap-f')||'all'}catch(e){}
+$('chips').innerHTML=filters.map(([k,l])=>`<button type="button" id="f-${k}" data-f="${k}" aria-pressed="${k===f}">${l}</button>`).join('');
+
+function card(s){
+ const last=s.last?`最近 ${s.last.slice(5)}`:'还没用过';
+ return `<article class="card" id="c-${esc(s.id)}">
+ <div class="top"><h4>${esc(s.name)}</h4><div class="calls"><div class="big ${s.calls?'':'zero'}">${s.calls}</div><small>次 · ${esc(last)}</small></div></div>
+ <div class="tags"><span class="tag st ${esc(s.status)}">${esc(s.status)}</span>${s.ver?`<span class="tag">版本 ${esc(s.ver)}</span>`:''}${s.added?`<span class="tag">收录 ${esc(s.added.slice(5))}</span>`:''}</div>
+ <div class="ps"><div class="q"><em>问题</em><span>${esc(s.problem)}</span></div><div class="a"><em>它做</em><span>${esc(s.solve)}</span></div></div>
+ ${s.ask.length?`<div class="ask">${s.ask.map(a=>`<button type="button" data-copy="${esc(a)}" title="点一下复制">「${esc(a)}」</button>`).join('')}</div>`:''}
+ <div class="meta">在哪用：${esc(s.where)}<br>许可：${esc(s.license)}${s.upstream?`<br>来源：${esc(s.upstream)}`:''}</div>
+ ${s.todo.map(t=>`<div class="warn">${esc(t)}</div>`).join('')}
+ ${s.subs?`<details><summary>包里的 ${s.subs.length} 个 skill 各管什么</summary><ul>${s.subs.map(([n,p])=>`<li><code>${esc(n)}</code> ${esc(p)}</li>`).join('')}</ul></details>`:''}
+ ${s.history.length||s.callsList.length?`<details><summary>变化 ${s.history.length} 条 · 调用 ${s.callsList.length} 条</summary><ul>${s.history.map(h=>`<li>${esc(h.d)} ${esc(h.t)}</li>`).join('')}${s.callsList.map(c=>`<li>${esc(c.d)} 调用：${esc(c.t)}（${esc(c.p)}）</li>`).join('')}</ul></details>`:''}
+ </article>`;
+}
+function pass(s){
+ const q=$('q').value.trim().toLowerCase();
+ if(q&&![s.name,s.id,s.problem,s.solve,...s.ask,...(s.subs||[]).flat()].join(' ').toLowerCase().includes(q))return false;
+ if(f==='used')return s.calls>0; if(f==='unused')return !s.calls;
+ if(f==='todo')return s.todo.length>0; if(f==='limit')return ['限用','暂停','停用'].includes(s.status);
+ return true;
+}
+function render(){
+ $('list').innerHTML=D.categories.map(c=>{
+  const items=S.filter(s=>s.cat===c.id&&pass(s));
+  return items.length?`<div class="cat"><h3>${esc(c.name)}</h3><p>${esc(c.note)}</p><div class="grid">${items.map(card).join('')}</div></div>`:'';
+ }).join('')||'<p>没有符合的 skill。</p>';
+}
+render();
+$('foot').textContent=`${D.count_rule}。${D.status_note}。`;
+$('q').addEventListener('input',render);
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;
+ try{localStorage.setItem('skillmap-f',f)}catch(err){}
+ document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
+$('list').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
+ try{await navigator.clipboard.writeText(b.dataset.copy);const o=b.textContent;b.textContent='已复制';setTimeout(()=>b.textContent=o,1200)}catch(err){}});
+addEventListener('claude:export',e=>e.detail.setRows('#list',S.map(s=>({名称:s.name,类别:D.categories.find(c=>c.id===s.cat).name,状态:s.status,调用次数:s.calls,最近调用:s.last||'',解决什么问题:s.problem,它做什么:s.solve,说法:s.ask.join(' / '),包里的skill:(s.subs||[]).map(x=>x[0]+'：'+x[1]).join('；'),在哪用:s.where,许可:s.license,提醒:s.todo.join('；')}))));
+
+function go(id){f='all';$('q').value='';document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'));render();
+ const el=$('c-'+id);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800);}
+$('need').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+
+const svg=$('map');
+let drawn=0;
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight; if(!W)return;
+ const ink=getComputedStyle(document.body).color,line=getComputedStyle(document.documentElement).getPropertyValue('--line').trim()||'#ddd';
+ const anim=!drawn++;
+ const narrow=W<520,cr=narrow?20:30;
+ const cx=W/2,cy=H/2,rx=Math.max(80,Math.min(W*0.36,(W-220)/2)),ry=H*0.42;
+ const order=['own','anim','motion','aitoearn','tools','design'];
+ const cats=order.map(id=>D.categories.find(c=>c.id===id)).filter(Boolean),pos={};let out='';
+ const wt=c=>Math.max(1.4,S.filter(s=>s.cat===c.id).length),tot=cats.reduce((a,c)=>a+wt(c),0),unit=2*Math.PI/tot;
+ let a0=-Math.PI/2-wt(cats[0])*unit/2;
+ cats.forEach(c=>{const span=wt(c)*unit;c.a=a0+span/2;const k=narrow?0.4:0.48;c.x=cx+rx*k*Math.cos(c.a);c.y=cy+ry*k*Math.sin(c.a);
+  const items=S.filter(s=>s.cat===c.id);
+  items.forEach((s,j)=>{const a=a0+span*(j+0.5)/items.length;pos[s.id]={x:cx+rx*Math.cos(a),y:cy+ry*Math.sin(a),a,c,j};});
+  a0+=span;});
+ const dl=(i)=>anim?` style="animation-delay:${i}ms"`:'';
+ const cls=k=>anim?k:'';
+ cats.forEach((c,i)=>out+=`<line class="${cls('ray')}"${dl(i*80)} x1="${cx}" y1="${cy}" x2="${c.x}" y2="${c.y}" stroke="${line}" stroke-width="2"/>`);
+ S.forEach((s,i)=>{const p=pos[s.id];out+=`<line class="${cls('ray')}"${dl(500+i*40)} x1="${p.c.x}" y1="${p.c.y}" x2="${p.x}" y2="${p.y}" stroke="${line}" stroke-width="1.5"/>`;});
+ D.links.forEach(([a,b],i)=>{const p=pos[a],q=pos[b];if(p&&q)out+=`<path class="${cls('ray')}"${dl(1400+i*60)} d="M${p.x},${p.y} Q${cx},${cy} ${q.x},${q.y}" fill="none" stroke="#ff4a1c" stroke-opacity=".3" stroke-width="1.5"/>`;});
+ out+=`<g class="${cls('grow')}"><circle cx="${cx}" cy="${cy}" r="${cr}" fill="${ink}"/><text x="${cx}" y="${cy+5}" text-anchor="middle" class="hub" style="fill:var(--bg)">我</text></g>`;
+ cats.forEach((c,i)=>{const dx=Math.cos(c.a)>=0?10:-10;
+  const cn=narrow?({'审美与设计':'设计','动效与视频工程':'动效','动画风格':'动画','生产工具':'工具','AiToEarn 内置':'AiToEarn'}[c.name]||c.name):c.name;
+  const tw=cn.length*(narrow?12:14)+10,tx=dx>0?c.x+dx-4:c.x+dx-tw+4,ty=c.y-(narrow?24:26);
+  out+=`<g class="${cls('grow')}"${dl(200+i*80)}><circle cx="${c.x}" cy="${c.y}" r="6" fill="${ink}"/><rect x="${tx}" y="${ty}" width="${tw}" height="${narrow?18:20}" rx="5" style="fill:var(--bg)" opacity=".9"/><text class="hub" x="${c.x+dx}" y="${c.y-11}" text-anchor="${dx>0?'start':'end'}"${narrow?' style="font-size:12px"':''}>${esc(cn)}</text></g>`;});
+ S.forEach((s,i)=>{const p=pos[s.id],r=(narrow?5:7)+(narrow?4:5)*Math.sqrt(s.calls),dead=s.status==='停用';
+  const fill=s.calls?'#ff4a1c':'var(--bg)',stroke=dead?line:(s.calls?'#ff4a1c':ink);
+  const right=Math.cos(p.a)>=0,tx=p.x+(right?r+6:-r-6);
+  const n=s.subs&&!narrow?` ×${s.subs.length}`:'';
+  out+=`<g class="node ${cls('grow')}"${dl(700+i*45)} data-id="${esc(s.id)}" tabindex="0" role="button" aria-label="${esc(s.name)}，调用 ${s.calls} 次">
+  ${s.calls?`<circle class="pulse" cx="${p.x}" cy="${p.y}" r="${r}" fill="#ff4a1c"/>`:''}
+  <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"${s.isNew?' stroke-dasharray="3 2"':''}/>
+  <text x="${tx}" y="${p.y+4}"${narrow?' style="font-size:12px"':''} text-anchor="${right?'start':'end'}"${dead?' opacity=".45"':''}>${esc(short(s))}${n}${s.calls?(narrow?' '+s.calls:' · '+s.calls+'次'):''}</text></g>`;});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=out;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+svg.addEventListener('click',e=>{const g=e.target.closest('.node');if(g)go(g.dataset.id)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.node');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(g.dataset.id)}});
+}
+</script>
+</body>
+</html>
